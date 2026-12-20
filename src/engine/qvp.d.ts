@@ -309,13 +309,12 @@ declare module '@quran.ws/engine' {
 
   export interface QvpAtlasSurah {
     number: number;
+    page: number;
     arabic: string;
     latin: string;
     english: string;
     place: string;
     ayahCount: number;
-    startPage: number;
-    endPage: number;
   }
 
   export class QvpAtlas {

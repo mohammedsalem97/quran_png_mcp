@@ -50,8 +50,9 @@ export async function getMetadataSummary(opts: {
 }
 
 /**
- * Search Quran text inside a specific Surah, Page, or across the Mushaf (pages scanned in batches).
- * Uses QvpPage.search() which normalizes diacritics and supports loose matching (e.g. الرحمان -> الرحمن).
+ * Search Quran text inside a specific Surah, Page, or across the Mushaf.
+ * Supports single words (via QvpPage.search with loose spelling like الرحمان -> الرحمن)
+ * and multi-word Arabic phrases via engine.normalize().
  */
 export async function searchQuranText(params: {
   query: string;
@@ -64,6 +65,7 @@ export async function searchQuranText(params: {
     throw new Error('Search query cannot be empty.');
   }
   const limit = Math.min(Math.max(params.limit ?? 15, 1), 50);
+  const engine = await qvpData.getEngine();
   const atlas = await qvpData.getAtlas();
 
   let pagesToScan: number[];
@@ -74,13 +76,19 @@ export async function searchQuranText(params: {
     pagesToScan = [params.page];
   } else if (params.surah) {
     const info = atlas.surah(params.surah);
+    const startPage = info.page;
+    const endPage = atlas.pageOf(info.number, info.ayahCount);
     pagesToScan = [];
-    for (let p = info.startPage; p <= info.endPage; p++) {
+    for (let p = startPage; p <= endPage; p++) {
       pagesToScan.push(p);
     }
   } else {
     pagesToScan = Array.from({ length: 604 }, (_, i) => i + 1);
   }
+
+  const isMultiWord = /\s+/.test(query);
+  const normalizedQuery = engine.normalize(query);
+  const looseQuery = engine.looseKey(query);
 
   const matches: SearchHit[] = [];
   const seenAyahs = new Set<string>();
@@ -93,27 +101,59 @@ export async function searchQuranText(params: {
     try {
       for (const page of loaded) {
         if (matches.length >= limit) break;
-        const hits = page.search(query, { mode: 'includes' });
-        for (const hit of hits) {
-          const w = page.words[hit.word];
-          if (!w) continue;
-          if (params.surah && w.surah !== params.surah) continue;
 
-          const ayahKey = `${w.surah}:${w.ayah}`;
-          if (seenAyahs.has(ayahKey)) continue;
-          seenAyahs.add(ayahKey);
+        if (!isMultiWord) {
+          const hits = page.search(query, { mode: 'includes' });
+          for (const hit of hits) {
+            const w = page.words[hit.word];
+            if (!w) continue;
+            if (params.surah && w.surah !== params.surah) continue;
 
-          matches.push({
-            surah: w.surah,
-            ayah: w.ayah,
-            word: w.word,
-            page: page.page,
-            wordKey: hit.wordKey,
-            matchedWord: hit.text,
-            ayahText: page.text(ayahKey),
-            isLooseMatch: hit.isLooseMatch,
-          });
-          if (matches.length >= limit) break;
+            const ayahKey = `${w.surah}:${w.ayah}`;
+            if (seenAyahs.has(ayahKey)) continue;
+            seenAyahs.add(ayahKey);
+
+            matches.push({
+              surah: w.surah,
+              ayah: w.ayah,
+              word: w.word,
+              page: page.page,
+              wordKey: hit.wordKey,
+              matchedWord: hit.text,
+              ayahText: page.text(ayahKey),
+              isLooseMatch: hit.isLooseMatch,
+            });
+            if (matches.length >= limit) break;
+          }
+        } else {
+          // Multi-word phrase search per ayah on this page
+          const pageAyahKeys = new Set<string>();
+          for (const w of page.words) {
+            if (params.surah && w.surah !== params.surah) continue;
+            pageAyahKeys.add(`${w.surah}:${w.ayah}`);
+          }
+          for (const ayahKey of pageAyahKeys) {
+            if (seenAyahs.has(ayahKey)) continue;
+            const ayahText = page.text(ayahKey).replace(/\s+/g, ' ');
+            const normText = engine.normalize(ayahText);
+            const strictMatch = normText.includes(normalizedQuery);
+            const looseMatch = !strictMatch && engine.looseKey(ayahText).includes(looseQuery);
+            if (!strictMatch && !looseMatch) continue;
+
+            seenAyahs.add(ayahKey);
+            const [sStr, aStr] = ayahKey.split(':');
+            matches.push({
+              surah: Number(sStr),
+              ayah: Number(aStr),
+              word: 1,
+              page: page.page,
+              wordKey: `${ayahKey}:1`,
+              matchedWord: query,
+              ayahText,
+              isLooseMatch: looseMatch,
+            });
+            if (matches.length >= limit) break;
+          }
         }
       }
     } finally {
