@@ -503,7 +503,7 @@ function applyPreset(name) {
     els.toAyah.value = '255';
     els.widthInput.value = '1080';
     els.heightInput.value = '';
-    els.tajweedSelect.value = 'dar-al-maarifa';
+    els.tajweedSelect.value = 'none';
     els.ayahMarkSelect.value = 'inherit';
     els.includeBasmalah.checked = false;
     els.includeSurahHeader.checked = false;
