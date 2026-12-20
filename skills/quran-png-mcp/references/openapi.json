@@ -1,0 +1,105 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Quran PNG MCP API",
+    "description": "Render authentic King Fahd Complex (KFGQPC) Madani Mushaf Uthmani ayahs and full pages as PNG or SVG with Tajweed, Basmalah, Surah headers, and ornaments.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://quran-mcp.midade.ai"
+    }
+  ],
+  "paths": {
+    "/api/render": {
+      "post": {
+        "operationId": "renderQuran",
+        "summary": "Render Quranic ayahs or a full Mushaf page as PNG + SVG + verified Uthmani text",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": { "type": "string", "enum": ["passage", "page"], "default": "passage" },
+                  "reference": { "type": "string", "description": "e.g. '2:255', '18:1-10', or 'page:1'" },
+                  "surah": { "type": "integer", "minimum": 1, "maximum": 114 },
+                  "fromAyah": { "type": "integer", "minimum": 1, "maximum": 286 },
+                  "toAyah": { "type": "integer", "minimum": 1, "maximum": 286 },
+                  "pageNumber": { "type": "integer", "minimum": 1, "maximum": 604 },
+                  "width": { "type": "integer", "minimum": 120, "maximum": 4096, "default": 1080 },
+                  "height": { "type": "integer", "minimum": 80, "maximum": 4096 },
+                  "align": { "type": "string", "enum": ["right", "center", "justified"], "default": "center" },
+                  "tajweed": {
+                    "type": "string",
+                    "enum": ["none", "dar-al-maarifa", "dar-al-maarifa-tahfeez", "lafz-e-noor", "tajweed-quran-16-line", "qurancom"],
+                    "default": "none"
+                  },
+                  "includeTashkeel": { "type": "boolean", "default": true },
+                  "includeAyahMarks": { "type": "boolean", "default": true },
+                  "includeBasmalah": { "type": "boolean", "default": false },
+                  "includeSurahHeader": { "type": "boolean", "default": false },
+                  "decoratedSurahHeader": { "type": "boolean", "default": true },
+                  "includePageFrame": { "type": "boolean", "default": false },
+                  "ornamentStyle": {
+                    "type": "string",
+                    "enum": [
+                      "native",
+                      "mushaf-hafs-adi",
+                      "mushaf-hafs-madinah-kabir",
+                      "mushaf-hafs-madinah-mumtaza",
+                      "mushaf-qalon",
+                      "mushaf-warsh",
+                      "mushaf-douri",
+                      "mushaf-shubah",
+                      "mushaf-sousi"
+                    ],
+                    "default": "mushaf-hafs-adi"
+                  },
+                  "ornamentLineArt": { "type": "boolean", "default": false },
+                  "background": { "type": "string", "default": "transparent" },
+                  "inkColor": { "type": "string", "default": "#171412" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rendered image URLs, metadata, and verified Uthmani text"
+          }
+        }
+      }
+    },
+    "/api/search": {
+      "get": {
+        "operationId": "searchQuran",
+        "summary": "Search Quranic text by Arabic word or phrase",
+        "parameters": [
+          { "name": "q", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "surah", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 114 } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 604 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 15 } }
+        ],
+        "responses": {
+          "200": { "description": "Matching ayahs and page numbers" }
+        }
+      }
+    },
+    "/api/metadata": {
+      "get": {
+        "operationId": "getQuranMetadata",
+        "summary": "Get Surahs, Tajweed schemes, and ornament styles",
+        "parameters": [
+          { "name": "surah", "in": "query", "schema": { "type": "integer" } },
+          { "name": "search", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": { "description": "Quran metadata summary" }
+        }
+      }
+    }
+  }
+}

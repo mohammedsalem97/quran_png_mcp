@@ -2,6 +2,14 @@
   "name": "quran-png-mcp",
   "version": "1.0.0",
   "description": "High-fidelity Quranic Mushaf PNG & SVG rendering service and MCP server powered by QVP (@quran.ws/engine)",
+  "homepage": "https://quran-mcp.midade.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohammedsalem97/quran_png_mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mohammedsalem97/quran_png_mcp/issues"
+  },
   "type": "module",
   "bin": {
     "quran-png-mcp": "./dist/mcp-stdio.js"

@@ -1,0 +1,21 @@
+{
+  "name": "quran-png-mcp",
+  "displayName": "Quran PNG MCP",
+  "version": "1.0.0",
+  "description": "Render authentic KFGQPC Madani Mushaf Uthmani ayahs and full pages as transparent PNG or vector SVG with Tajweed, Basmalah, Surah headers, and ornaments.",
+  "author": {
+    "name": "Midade AI",
+    "url": "https://quran-mcp.midade.ai"
+  },
+  "homepage": "https://quran-mcp.midade.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mohammedsalem97/quran_png_mcp.git"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Render Ayat al-Kursi (2:255) as a 1080px transparent PNG with Dar al-Ma'rifa Tajweed colors",
+    "Generate Surah Al-Ikhlas (112:1-4) with a decorated Surah header, Basmalah, and page frame",
+    "Render full Mushaf page 1 at 1000px width with Hafs Madinah ornaments"
+  ]
+}

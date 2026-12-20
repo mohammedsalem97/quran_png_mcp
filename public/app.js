@@ -71,10 +71,12 @@ const I18N = {
       'يمكن لأي Agent طلب الآيات بالرسم العثماني والتجويد والزخارف بأبعاد مخصصة بدلاً من تخمين النص',
     setupHttpTitle: '١. الربط المباشر عبر HTTP',
     setupHttpDesc: 'مناسب لأي عميل يدعم Streamable HTTP MCP.',
-    setupStdioTitle: '٢. التشغيل المحلي',
-    setupStdioDesc: 'أضف هذا المقطع في ملف إعدادات الـ MCP لديك بعد بناء المشروع.',
+    setupStdioTitle: '٢. عملاء Stdio فقط',
+    setupStdioDesc: 'اربط Claude Desktop أو أي عميل لا يدعم HTTP مباشرة عبر mcp-remote.',
     setupRestTitle: '٣. رابط PNG مباشر',
     setupRestDesc: 'للاستخدام السريع في المواقع أو تطبيقات التصميم.',
+    setupSkillTitle: '٤. تسطيب السكيل والبلجن بأمر واحد',
+    setupSkillDesc: 'لتعليم الوكلاء طلب الآيات بالرسم العثماني من الخدمة تلقائياً.',
     surahOption: (s) => `${s.number}. سورة ${s.arabic} (${s.ayahCount} آية)`,
     renderError: (msg) => `خطأ: ${msg}`,
     footerHtml:
@@ -152,10 +154,12 @@ const I18N = {
       'Any AI Agent can request exact Uthmani verses, Tajweed rules, and ornaments at exact dimensions instead of hallucinating Arabic script.',
     setupHttpTitle: '1. Remote Streamable HTTP',
     setupHttpDesc: 'Works with any client supporting Streamable HTTP MCP.',
-    setupStdioTitle: '2. Local Stdio',
-    setupStdioDesc: 'Add this snippet to your MCP configuration after building.',
+    setupStdioTitle: '2. Stdio-Only Clients',
+    setupStdioDesc: 'Connect Claude Desktop or stdio-only MCP clients via mcp-remote.',
     setupRestTitle: '3. Direct PNG Endpoint',
     setupRestDesc: 'For direct embeds in web apps or design pipelines.',
+    setupSkillTitle: '4. One-Command Skill & Plugin Install',
+    setupSkillDesc: 'Teaches AI agents to always fetch verified Uthmani renders from this service.',
     surahOption: (s) => `${s.number}. ${s.english} — ${s.arabic} (${s.ayahCount} ayahs)`,
     renderError: (msg) => `Error: ${msg}`,
     footerHtml:
@@ -219,6 +223,7 @@ const els = {
   httpMcpSnippet: document.getElementById('httpMcpSnippet'),
   stdioMcpSnippet: document.getElementById('stdioMcpSnippet'),
   restSnippet: document.getElementById('restSnippet'),
+  skillSnippet: document.getElementById('skillSnippet'),
   footerText: document.getElementById('footerText'),
 };
 
@@ -450,7 +455,13 @@ function syncColorInputs() {
 }
 
 function populateSnippets() {
-  const origin = location.origin;
+  const isLocal =
+    location.hostname === 'localhost' ||
+    location.hostname === '127.0.0.1' ||
+    location.hostname.startsWith('192.168.');
+  const origin = isLocal ? 'https://quran-mcp.midade.ai' : location.origin;
+  const activeOrigin = location.origin;
+
   els.httpMcpSnippet.textContent = JSON.stringify(
     {
       mcpServers: {
@@ -467,14 +478,18 @@ function populateSnippets() {
       mcpServers: {
         'quran-png-mcp': {
           command: 'npx',
-          args: ['-y', 'quran-png-mcp'],
+          args: ['-y', 'mcp-remote', `${origin}/mcp`],
         },
       },
     },
     null,
     2,
   );
-  els.restSnippet.textContent = `${origin}/api/render.png?reference=2:255&width=1080&tajweed=dar-al-maarifa&background=transparent`;
+  els.restSnippet.textContent = `${activeOrigin}/api/render.png?reference=2:255&width=1080&tajweed=dar-al-maarifa&background=transparent`;
+  if (els.skillSnippet) {
+    els.skillSnippet.textContent =
+      `npx skills add mohammedsalem97/quran_png_mcp\n\n# Or install full skill + Antigravity plugin bundle:\ncurl -fsSL https://raw.githubusercontent.com/mohammedsalem97/quran_png_mcp/main/scripts/install.sh | bash`;
+  }
 }
 
 async function init() {

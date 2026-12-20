@@ -5,6 +5,10 @@
 **Authentic King Fahd Complex (KFGQPC) Madani Mushaf Vector Rendering Service & MCP Server**  
 **خادم MCP وموقع خدمة لتوليد صور الآيات والصفحات القرآنية بالرسم العثماني الدقيق (PNG / SVG)**
 
+- **Live Web Studio:** https://quran-mcp.midade.ai/
+- **Hosted MCP Endpoint (Streamable HTTP):** `https://quran-mcp.midade.ai/mcp`
+- **Health Check:** https://quran-mcp.midade.ai/health
+
 </div>
 
 ---
@@ -13,8 +17,38 @@
 
 AI image and design models (ChatGPT, Gemini, Claude, Midjourney, etc.) frequently hallucinate Arabic diacritics, omit tashkeel, or break Uthmani script when asked to draw Quranic verses directly.
 
-**`quran-png-mcp`** solves this by giving any AI Agent an **MCP tool** backed by the exact vector mushaf engine [`@quran.ws/engine`](https://github.com/quran-ws/quran-engine) (the same Rust/WASM core used by [`qvp_flutter`](https://pub.dev/packages/qvp_flutter) and [`engine.quran.ws`](https://engine.quran.ws/)).  
+**`quran-png-mcp`** solves this by giving any AI Agent an **MCP tool** and **Agent Skill/Plugin** backed by the exact vector mushaf engine [`@quran.ws/engine`](https://github.com/quran-ws/quran-engine) (the same Rust/WASM core used by [`qvp_flutter`](https://pub.dev/packages/qvp_flutter) and [`engine.quran.ws`](https://engine.quran.ws/)).  
 The AI Agent requests the exact verses, dimensions (`width × height`), transparency, Tajweed coloring, Basmalah, Surah header, and ornaments — and receives a pixel-sharp **PNG** (or **SVG**) ready to composite onto any design.
+
+---
+
+## One-Command Skill & Plugin Installation / تسطيب السكيل والبلجن بأمر واحد
+
+This repository includes ready-to-install **Agent Skills** (`skills/quran-png-mcp/`) and a complete **Plugin Bundle** (`plugins/quran-png-mcp/` with Skill + Accuracy Rule + Hosted MCP config) so your AI agents automatically know to fetch verified Quranic PNG/SVG renders from `https://quran-mcp.midade.ai` whenever a task involves Quranic verses.
+
+### Option A — Universal One-Liner (`skills` CLI — Claude Code, Cursor, Codex, Antigravity, Gemini CLI, Windsurf)
+
+```bash
+npx skills add mohammedsalem97/quran_png_mcp
+```
+
+### Option B — Full Skill + Plugin Bundle Installer (macOS / Linux)
+
+Installs the skill across `~/.agents/skills`, `~/.claude/skills`, `~/.cursor/skills`, `~/.codex/skills`, and `~/.gemini/config/skills`, plus the complete Antigravity/Gemini plugin bundle (with `mcp_config.json` pre-wired to `https://quran-mcp.midade.ai/mcp`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mohammedsalem97/quran_png_mcp/main/scripts/install.sh | bash
+```
+
+### Option C — ChatGPT / OpenAI Custom GPT Action
+
+Import the OpenAPI 3.1 schema directly from [`skills/quran-png-mcp/references/openapi.json`](https://raw.githubusercontent.com/mohammedsalem97/quran_png_mcp/main/skills/quran-png-mcp/references/openapi.json) inside your Custom GPT **Actions** configuration (`https://quran-mcp.midade.ai`).
+
+### Option D — Claude Code Plugin Marketplace
+
+```text
+/plugin marketplace add mohammedsalem97/quran_png_mcp
+```
 
 ---
 
@@ -32,59 +66,82 @@ The AI Agent requests the exact verses, dimensions (`width × height`), transpar
 - **Ornate Mushaf Styles (`ornamentStyle`)**: Supports `native` plus 8 KFGQPC Mushaf styles (`mushaf-hafs-adi`, `mushaf-hafs-madinah-kabir`, `mushaf-hafs-madinah-mumtaza`, `mushaf-qalon`, `mushaf-warsh`, `mushaf-douri`, `mushaf-shubah`, `mushaf-sousi`) and monochrome `ornamentLineArt` for dark themes.
 - **Passage Mode & Full Mushaf Page Mode**: Render any ayah range (`2:255`, `18:1-10`, even across page boundaries) or full pages (`1–604`).
 - **Dual MCP Transport + Web Studio + REST API**:
-  - Local `stdio` MCP (`quran-png-mcp`) for Claude Desktop, Cursor, Windsurf, and Antigravity.
-  - Remote **Streamable HTTP MCP** (`/mcp`) hosted directly alongside the web studio.
-  - Interactive Web Studio UI (`/`) and direct `GET`/`POST` endpoints (`/api/render.png`, `/api/render.svg`).
+  - Hosted **Streamable HTTP MCP** (`https://quran-mcp.midade.ai/mcp`) — zero local setup required.
+  - Local `stdio` MCP (`quran-png-mcp`) for offline or local agent workflows.
+  - Interactive Web Studio UI (`https://quran-mcp.midade.ai/`) and direct `GET`/`POST` endpoints (`/api/render.png`, `/api/render.svg`).
 
 ---
 
-## Quick Start / التشغيل السريع
+## Connecting to AI Clients via MCP (Hosted Service — Recommended)
 
-```bash
-npm install
-npm run build
-npm start
-```
+You can connect directly to the hosted MCP server at **`https://quran-mcp.midade.ai/mcp`** without installing anything locally.
 
-Open `http://localhost:3000` in your browser for the interactive Studio, or point any MCP client to `http://localhost:3000/mcp`.
-
----
-
-## Connecting to AI Clients (MCP)
-
-### 1. Local `stdio` (Claude Desktop / Cursor / Windsurf)
+### 1. Cursor / Windsurf / Antigravity / Remote HTTP MCP Clients
 
 ```json
 {
   "mcpServers": {
     "quran-png-mcp": {
-      "command": "node",
-      "args": ["/absolute/path/to/quran_png_mcp_website/dist/mcp-stdio.js"]
+      "url": "https://quran-mcp.midade.ai/mcp"
     }
   }
 }
 ```
 
-Or once published to npm:
+### 2. VS Code (`.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
+    "quran-png-mcp": {
+      "type": "http",
+      "url": "https://quran-mcp.midade.ai/mcp"
+    }
+  }
+}
+```
+
+### 3. Claude Code (CLI)
+
+```bash
+claude mcp add --transport http quran-png-mcp https://quran-mcp.midade.ai/mcp
+```
+
+### 4. Claude Desktop (or any `stdio`-only MCP client via `mcp-remote`)
 
 ```json
 {
   "mcpServers": {
     "quran-png-mcp": {
       "command": "npx",
-      "args": ["-y", "quran-png-mcp"]
+      "args": ["-y", "mcp-remote", "https://quran-mcp.midade.ai/mcp"]
     }
   }
 }
 ```
 
-### 2. Remote Streamable HTTP (`/mcp`)
+---
+
+## Self-Hosting & Local `stdio` Setup / التشغيل المحلي
+
+```bash
+git clone https://github.com/mohammedsalem97/quran_png_mcp.git
+cd quran_png_mcp
+npm install
+npm run build
+npm start
+```
+
+Open `http://localhost:3000` in your browser for the local Studio, or point any MCP client to `http://localhost:3000/mcp`.
+
+To run locally over `stdio` instead of HTTP:
 
 ```json
 {
   "mcpServers": {
     "quran-png-mcp": {
-      "url": "https://your-domain.example/mcp"
+      "command": "node",
+      "args": ["/absolute/path/to/quran_png_mcp/dist/mcp-stdio.js"]
     }
   }
 }
@@ -107,15 +164,15 @@ Or once published to npm:
 
 - **Ayat al-Kursi transparent PNG with Tajweed (`1080px` wide):**
   ```
-  GET /api/render.png?reference=2:255&width=1080&tajweed=dar-al-maarifa&background=transparent
+  GET https://quran-mcp.midade.ai/api/render.png?reference=2:255&width=1080&tajweed=dar-al-maarifa&background=transparent
   ```
 - **Surah Al-Ikhlas with Surah header, Basmalah, and frame:**
   ```
-  GET /api/render.png?reference=112:1-4&width=900&surahHeader=true&basmalah=true&pageFrame=true&background=%23faf7f0
+  GET https://quran-mcp.midade.ai/api/render.png?reference=112:1-4&width=900&surahHeader=true&basmalah=true&pageFrame=true&background=%23faf7f0
   ```
 - **Full Mushaf Page 1 without Tajweed:**
   ```
-  GET /api/render.png?mode=page&pageNumber=1&width=1000&tajweed=none&pageFrame=true
+  GET https://quran-mcp.midade.ai/api/render.png?mode=page&pageNumber=1&width=1000&tajweed=none&pageFrame=true
   ```
 
 ---
@@ -126,7 +183,7 @@ Or once published to npm:
 | --- | --- | --- |
 | `PORT` | `3000` | HTTP server port |
 | `HOST` | `0.0.0.0` | HTTP bind host |
-| `QURAN_PNG_PUBLIC_URL` | auto from request | Public base URL for generated `/renders/:id.png` links |
+| `QURAN_PNG_PUBLIC_URL` | auto from request | Public base URL for generated `/renders/:id.png` links (e.g. `https://quran-mcp.midade.ai`) |
 | `QURAN_PNG_CACHE_DIR` | OS temp dir | Disk cache directory for downloaded `.qvp`, `.qvl`, `.qva`, `.qvo`, and `.qtd` files |
 
 ---

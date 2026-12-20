@@ -1,0 +1,11 @@
+{
+  "name": "quran-png-mcp",
+  "version": "1.0.0",
+  "description": "Render authentic KFGQPC Uthmani Mushaf ayahs and pages as PNG/SVG with Tajweed, Basmalah, and ornaments via https://quran-mcp.midade.ai/mcp",
+  "author": {
+    "name": "Midade AI",
+    "url": "https://quran-mcp.midade.ai"
+  },
+  "homepage": "https://quran-mcp.midade.ai",
+  "repository": "https://github.com/mohammedsalem97/quran_png_mcp"
+}
