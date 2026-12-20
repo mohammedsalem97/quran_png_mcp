@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QVP Quran PNG MCP — خدمة رسم المصحف بالرسم العثماني للذكاء الاصطناعي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">﴿﴾</span>
+          <div>
+            <h1>خدمة المصحف للذكاء الاصطناعي <span class="brand-sub">Quran PNG MCP</span></h1>
+            <p class="brand-desc">توليد آيات وصفحات المصحف بالرسم العثماني الدقيق (PNG / SVG) عبر بروتوكول MCP</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="healthBadge" class="status-pill">جاري التحقق من المحرك…</span>
+          <a href="#mcp-setup" class="btn btn-outline">ربط Claude / Cursor / Agents</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-grid">
+      <!-- Controls Column -->
+      <section class="panel controls-panel" aria-label="إعدادات التوليد">
+        <div class="panel-header">
+          <h2>إعدادات الآية والتصميم</h2>
+          <div class="preset-row">
+            <button type="button" class="chip" data-preset="kursi">آية الكرسي</button>
+            <button type="button" class="chip" data-preset="fatihah">سورة الفاتحة</button>
+            <button type="button" class="chip" data-preset="ikhlas">الإخلاص مزخرفة</button>
+            <button type="button" class="chip" data-preset="page1">صفحة ١ كاملة</button>
+          </div>
+        </div>
+
+        <form id="renderForm" class="form-stack">
+          <div class="segmented" role="group" aria-label="وضع الرسم">
+            <button type="button" class="seg-btn active" data-mode="passage">نطاق آيات</button>
+            <button type="button" class="seg-btn" data-mode="page">صفحة مصحف كاملة (١–٦٠٤)</button>
+          </div>
+
+          <div id="passageControls" class="field-group">
+            <div class="field">
+              <label for="surahSelect">السورة</label>
+              <select id="surahSelect"></select>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="fromAyah">من الآية</label>
+                <input id="fromAyah" type="number" min="1" max="286" value="255" />
+              </div>
+              <div class="field">
+                <label for="toAyah">إلى الآية</label>
+                <input id="toAyah" type="number" min="1" max="286" value="255" />
+              </div>
+            </div>
+          </div>
+
+          <div id="pageControls" class="field-group hidden">
+            <div class="field">
+              <label for="pageNumber">رقم صفحة المصحف (1 – 604)</label>
+              <input id="pageNumber" type="number" min="1" max="604" value="1" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="widthInput">العرض (px)</label>
+              <input id="widthInput" type="number" min="120" max="4096" value="1080" />
+            </div>
+            <div class="field">
+              <label for="heightInput">الطول (px — اختياري)</label>
+              <input id="heightInput" type="number" min="80" max="4096" placeholder="تلقائي" />
+            </div>
+          </div>
+
+          <div class="row-3">
+            <div class="field">
+              <label for="scaleInput">تكبير الخط</label>
+              <input id="scaleInput" type="number" min="0.25" max="4" step="0.1" value="1.1" />
+            </div>
+            <div class="field">
+              <label for="lineSpacingInput">تباعد الأسطر</label>
+              <input id="lineSpacingInput" type="number" min="1" max="2.5" step="0.05" value="1.15" />
+            </div>
+            <div class="field">
+              <label for="alignSelect">المحاذاة</label>
+              <select id="alignSelect">
+                <option value="center" selected>توسيط</option>
+                <option value="right">يمين</option>
+                <option value="justified">ضبط</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="tajweedSelect">أحكام التجويد</label>
+              <select id="tajweedSelect">
+                <option value="none">بدون تجويد</option>
+                <option value="dar-al-maarifa" selected>دار المعرفة (دمشق)</option>
+                <option value="dar-al-maarifa-tahfeez">دار المعرفة (التحفيظ)</option>
+                <option value="lafz-e-noor">لفظ نور (١٣ سطراً)</option>
+                <option value="tajweed-quran-16-line">مصحف التجويد ١٦ سطراً</option>
+                <option value="qurancom">ألوان Quran.com</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ornamentSelect">نمط الزخرفة</label>
+              <select id="ornamentSelect">
+                <option value="mushaf-hafs-adi" selected>مصحف حفص العادي</option>
+                <option value="mushaf-hafs-madinah-kabir">مصحف المدينة الكبير</option>
+                <option value="mushaf-hafs-madinah-mumtaza">مصحف المدينة الممتازة</option>
+                <option value="mushaf-qalon">مصحف قالون</option>
+                <option value="mushaf-warsh">مصحف ورش</option>
+                <option value="mushaf-douri">مصحف الدوري</option>
+                <option value="mushaf-shubah">مصحف شعبة</option>
+                <option value="mushaf-sousi">مصحف السوسي</option>
+                <option value="native">بدون زخارف خارجية (Native)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggle-grid">
+            <label class="toggle">
+              <input id="includeTashkeel" type="checkbox" checked />
+              <span>التشكيل والحركات</span>
+            </label>
+            <label class="toggle">
+              <input id="includeAyahMarks" type="checkbox" checked />
+              <span>أرقام وعلامات الآيات</span>
+            </label>
+            <label class="toggle">
+              <input id="includeBasmalah" type="checkbox" />
+              <span>إضافة البسملة</span>
+            </label>
+            <label class="toggle">
+              <input id="includeSurahHeader" type="checkbox" />
+              <span>عنوان السورة</span>
+            </label>
+            <label class="toggle">
+              <input id="decoratedSurahHeader" type="checkbox" checked />
+              <span>زخرفة رأس السورة</span>
+            </label>
+            <label class="toggle">
+              <input id="includePageFrame" type="checkbox" />
+              <span>إطار الصفحة المزخرف</span>
+            </label>
+            <label class="toggle">
+              <input id="ornamentLineArt" type="checkbox" />
+              <span>زخارف خطية أحادية</span>
+            </label>
+            <label class="toggle">
+              <input id="transparentBg" type="checkbox" checked />
+              <span>خلفية PNG شفافة</span>
+            </label>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="inkColor">لون الخط الأساسي</label>
+              <div class="color-row">
+                <input id="inkColor" type="color" value="#171412" />
+                <input id="inkColorHex" type="text" value="#171412" dir="ltr" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="bgColor">لون الخلفية (عند إلغاء الشفافية)</label>
+              <div class="color-row">
+                <input id="bgColor" type="color" value="#faf7f0" disabled />
+                <input id="bgColorHex" type="text" value="#faf7f0" dir="ltr" disabled />
+              </div>
+            </div>
+          </div>
+
+          <button id="renderBtn" type="submit" class="btn btn-primary">توليد الصورة الآن</button>
+        </form>
+      </section>
+
+      <!-- Preview Column -->
+      <section class="panel preview-panel" aria-label="معاينة الصورة">
+        <div class="panel-header">
+          <div>
+            <h2 id="previewTitle">المعاينة الحية</h2>
+            <p id="previewMeta" class="muted">الأبعاد وجودة الرسم العثماني مباشرة من المحرك</p>
+          </div>
+          <div class="preview-actions">
+            <a id="downloadPngBtn" class="btn btn-secondary" download="quran.png" href="#">تحميل PNG</a>
+            <a id="downloadSvgBtn" class="btn btn-outline" download="quran.svg" href="#">تحميل SVG</a>
+            <button id="copyUrlBtn" type="button" class="btn btn-outline">نسخ رابط API</button>
+          </div>
+        </div>
+
+        <div id="previewStage" class="preview-stage checkerboard">
+          <div id="loadingOverlay" class="loading-overlay hidden">جاري رسم الآيات…</div>
+          <img id="previewImg" alt="معاينة الآيات القرآنية المولدة" />
+        </div>
+
+        <div class="info-tabs">
+          <div class="info-block">
+            <h3>النص العثماني المستخرج</h3>
+            <p id="uthmaniText" class="uthmani-box" dir="rtl">—</p>
+          </div>
+          <div class="info-block">
+            <h3>طلب MCP Tool الجاهز (<code dir="ltr">render_quran_png</code>)</h3>
+            <pre id="mcpCallPreview" dir="ltr"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MCP Integration Docs -->
+    <section id="mcp-setup" class="container panel setup-panel">
+      <div class="panel-header">
+        <div>
+          <h2>ربط الخادم مع وكلاء الذكاء الاصطناعي (MCP)</h2>
+          <p class="muted">يمكن لأي Agent طلب الآيات بالرسم العثماني والتجويد والزخارف بأبعاد مخصصة بدلاً من تخمين النص</p>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="setup-card">
+          <h3>١. الربط المباشر عبر HTTP (<code dir="ltr">/mcp</code>)</h3>
+          <p>مناسب لأي عميل يدعم Streamable HTTP MCP.</p>
+          <pre dir="ltr"><code id="httpMcpSnippet"></code></pre>
+        </div>
+        <div class="setup-card">
+          <h3>٢. التشغيل المحلي (<code dir="ltr">Claude Desktop / Cursor</code>)</h3>
+          <p>أضف هذا المقطع في ملف إعدادات الـ MCP لديك بعد بناء المشروع.</p>
+          <pre dir="ltr"><code id="stdioMcpSnippet"></code></pre>
+        </div>
+        <div class="setup-card">
+          <h3>٣. رابط PNG مباشر (<code dir="ltr">REST GET</code>)</h3>
+          <p>للاستخدام السريع في المواقع أو تطبيقات التصميم.</p>
+          <pre dir="ltr"><code id="restSnippet"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="container footer">
+      <p>
+        يعتمد على محرك <strong>@quran.ws/engine</strong> (QVP Rust/WASM) —
+        البيانات والزخارف من مجمع الملك فهد لطباعة المصحف الشريف (<span dir="ltr">LicenseRef-KFGQPC</span>، للاستخدام الرقمي غير الطباعي).
+      </p>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

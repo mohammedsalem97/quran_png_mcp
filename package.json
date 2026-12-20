@@ -1,0 +1,48 @@
+{
+  "name": "quran-png-mcp",
+  "version": "1.0.0",
+  "description": "High-fidelity Quranic Mushaf PNG & SVG rendering service and MCP server powered by QVP (@quran.ws/engine)",
+  "type": "module",
+  "bin": {
+    "quran-png-mcp": "./dist/mcp-stdio.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "mcp": "node dist/mcp-stdio.js",
+    "dev": "tsx watch src/server.ts",
+    "dev:mcp": "tsx src/mcp-stdio.ts",
+    "test": "node --test dist/tests/*.test.js"
+  },
+  "keywords": [
+    "quran",
+    "mushaf",
+    "mcp",
+    "mcp-server",
+    "png",
+    "svg",
+    "tajweed",
+    "qvp",
+    "uthmani"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@napi-rs/canvas": "^1.2.1",
+    "@quran.ws/engine": "^0.11.0",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.0"
+  }
+}
