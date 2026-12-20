@@ -26,12 +26,19 @@ export function createQuranMcpServer(ctx: McpServerContext = {}): McpServer {
     },
     async (args) => {
       const result = await renderQuran(args);
-      const artifact = artifactStore.save(result.png, result.svg, result.metadata.citation);
-      const pngBase64 = result.png.toString('base64');
+      const artifact = artifactStore.save(
+        result.image,
+        result.svg,
+        result.metadata.citation,
+        result.mimeType,
+        result.extension,
+      );
+      const imgBase64 = result.image.toString('base64');
 
       const downloadLinks = ctx.publicBaseUrl
         ? {
-            pngUrl: `${ctx.publicBaseUrl}/renders/${artifact.id}.png`,
+            imageUrl: `${ctx.publicBaseUrl}/renders/${artifact.id}.${result.extension}`,
+            pngUrl: `${ctx.publicBaseUrl}/renders/${artifact.id}.${result.extension}`,
             svgUrl: `${ctx.publicBaseUrl}/renders/${artifact.id}.svg`,
           }
         : undefined;
@@ -45,8 +52,8 @@ export function createQuranMcpServer(ctx: McpServerContext = {}): McpServer {
         content: [
           {
             type: 'image',
-            data: pngBase64,
-            mimeType: 'image/png',
+            data: imgBase64,
+            mimeType: result.mimeType,
           },
           {
             type: 'text',
@@ -68,11 +75,18 @@ export function createQuranMcpServer(ctx: McpServerContext = {}): McpServer {
     },
     async (args) => {
       const result = await renderQuran(args);
-      const artifact = artifactStore.save(result.png, result.svg, result.metadata.citation);
+      const artifact = artifactStore.save(
+        result.image,
+        result.svg,
+        result.metadata.citation,
+        result.mimeType,
+        result.extension,
+      );
       const downloadLinks = ctx.publicBaseUrl
         ? {
             svgUrl: `${ctx.publicBaseUrl}/renders/${artifact.id}.svg`,
-            pngUrl: `${ctx.publicBaseUrl}/renders/${artifact.id}.png`,
+            imageUrl: `${ctx.publicBaseUrl}/renders/${artifact.id}.${result.extension}`,
+            pngUrl: `${ctx.publicBaseUrl}/renders/${artifact.id}.${result.extension}`,
           }
         : undefined;
 

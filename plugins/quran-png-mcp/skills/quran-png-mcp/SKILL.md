@@ -46,9 +46,12 @@ If the user gives a phrase or topic instead of `surah:ayah`:
 | `includeSurahHeader` | `false` (default) \| `true` | Prepend the calligraphic Surah title. |
 | `decoratedSurahHeader` | `true` (default) \| `false` | Wrap the Surah title in an ornate KFGQPC banner (`true`) or plain title (`false`). |
 | `includePageFrame` | `false` (default) \| `true` | Draw an ornate Mushaf border around the output. |
-| `ornamentStyle` | `"mushaf-hafs-adi"` \| `"mushaf-hafs-madinah-kabir"` \| `"mushaf-hafs-madinah-mumtaza"` \| `"mushaf-qalon"` \| `"mushaf-warsh"` \| `"mushaf-douri"` \| `"mushaf-shubah"` \| `"mushaf-sousi"` \| `"native"` | Pick the Mushaf ornament lineage. |
+| `ornamentStyle` | `"mushaf-hafs-adi"` \| `"mushaf-hafs-madinah-kabir"` \| `"mushaf-hafs-madinah-mumtaza"` \| `"mushaf-qalon"` \| `"mushaf-warsh"` \| `"mushaf-douri"` \| `"mushaf-shubah"` \| `"mushaf-sousi"` \| `"native"` | Pick the Mushaf ornament lineage (frames both full pages and ayah passages). |
+| `ayahMarkStyle` | `"inherit"` \| `"native"` \| any of the 8 Mushaf styles or 40 `font-*` markers (e.g. `"font-003-regular"`) | Override the medallion ornament around ayah numbers. |
 | `ornamentLineArt` | `false` (default) \| `true` | Render ornaments as monochrome line art in `inkColor` (ideal for dark or minimalist themes). |
-| `dpr` | `1`–`3` (default `2`) | Pixel ratio multiplier for crisp high-DPI output. |
+| `format` | `"png"` (default) \| `"webp"` \| `"jpeg"` | `"png"` for lossless, `"webp"` for ~4–5x smaller files with transparency. |
+| `quality` | `10`–`100` (default `85`) | Compression quality for `"webp"` and `"jpeg"`. |
+| `dpr` | `1`–`3` (default `2`) | Pixel ratio multiplier (`2` = ultra-sharp, `1` = lighter). |
 
 ## Step 3: Verification & Attribution
 

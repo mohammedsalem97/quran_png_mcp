@@ -62,6 +62,7 @@ function parseQueryRenderOptions(q: Record<string, unknown>): Partial<RenderOpti
     decoratedSurahHeader: bool('decoratedSurahHeader'),
     includePageFrame: bool('includePageFrame') ?? bool('pageFrame'),
     ornamentStyle: str('ornamentStyle') as RenderOptions['ornamentStyle'] | undefined,
+    ayahMarkStyle: str('ayahMarkStyle'),
     ornamentLineArt: bool('ornamentLineArt'),
     background: str('background') ?? str('bg'),
     inkColor: str('inkColor') ?? str('ink'),
@@ -70,6 +71,8 @@ function parseQueryRenderOptions(q: Record<string, unknown>): Partial<RenderOpti
     maskTargets: str('mask')?.split(',').map((s) => s.trim()).filter(Boolean),
     maxRows: num('maxRows'),
     dpr: num('dpr'),
+    format: str('format') as RenderOptions['format'] | undefined,
+    quality: num('quality'),
   };
 }
 
@@ -139,13 +142,25 @@ export function createApp() {
   app.post('/api/render', async (req, res) => {
     try {
       const result = await renderQuran(req.body ?? {});
-      const artifact = artifactStore.save(result.png, result.svg, result.metadata.citation);
+      const artifact = artifactStore.save(
+        result.image,
+        result.svg,
+        result.metadata.citation,
+        result.mimeType,
+        result.extension,
+      );
       const base = getPublicBaseUrl(req);
+      const imageUrl = `${base}/renders/${artifact.id}.${result.extension}`;
+      const base64 = result.image.toString('base64');
       res.json({
         metadata: result.metadata,
-        pngUrl: `${base}/renders/${artifact.id}.png`,
+        mimeType: result.mimeType,
+        extension: result.extension,
+        imageUrl,
+        pngUrl: imageUrl,
         svgUrl: `${base}/renders/${artifact.id}.svg`,
-        pngBase64: result.png.toString('base64'),
+        imageBase64: base64,
+        pngBase64: base64,
         svg: result.svg,
       });
     } catch (err) {
@@ -153,23 +168,36 @@ export function createApp() {
     }
   });
 
-  // Direct PNG render endpoint (GET or POST)
-  const handlePng = async (req: Request, res: Response) => {
+  // Direct raster render endpoints (PNG / WebP / JPEG via GET or POST)
+  const makeRasterHandler = (forcedFormat?: 'png' | 'webp' | 'jpeg') => async (
+    req: Request,
+    res: Response,
+  ) => {
     try {
-      const opts =
+      const rawOpts =
         req.method === 'GET'
           ? parseQueryRenderOptions(req.query as Record<string, unknown>)
-          : (req.body ?? {});
-      const result = await renderQuran(opts);
-      res.setHeader('Content-Type', 'image/png');
+          : { ...(req.body ?? {}) };
+      if (forcedFormat && !rawOpts.format) {
+        rawOpts.format = forcedFormat;
+      }
+      const result = await renderQuran(rawOpts);
+      res.setHeader('Content-Type', result.mimeType);
       res.setHeader('Cache-Control', 'public, max-age=3600');
-      res.send(result.png);
+      res.send(result.image);
     } catch (err) {
       sendError(res, err);
     }
   };
+  const handlePng = makeRasterHandler('png');
+  const handleWebp = makeRasterHandler('webp');
+  const handleJpg = makeRasterHandler('jpeg');
   app.get('/api/render.png', handlePng);
   app.post('/api/render.png', handlePng);
+  app.get('/api/render.webp', handleWebp);
+  app.post('/api/render.webp', handleWebp);
+  app.get('/api/render.jpg', handleJpg);
+  app.post('/api/render.jpg', handleJpg);
 
   // Direct SVG render endpoint (GET or POST)
   const handleSvg = async (req: Request, res: Response) => {
@@ -190,17 +218,6 @@ export function createApp() {
   app.post('/api/render.svg', handleSvg);
 
   // Cached render artifacts
-  app.get('/renders/:id.png', (req, res) => {
-    const item = artifactStore.get(req.params.id);
-    if (!item) {
-      res.status(404).json({ error: 'Render artifact expired or not found.' });
-      return;
-    }
-    res.setHeader('Content-Type', 'image/png');
-    res.setHeader('Cache-Control', 'public, max-age=86400');
-    res.send(item.png);
-  });
-
   app.get('/renders/:id.svg', (req, res) => {
     const item = artifactStore.get(req.params.id);
     if (!item) {
@@ -210,6 +227,18 @@ export function createApp() {
     res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=86400');
     res.send(item.svg);
+  });
+
+  app.get(/^\/renders\/([a-f0-9]+)\.(png|webp|jpg)$/, (req, res) => {
+    const id = req.params[0];
+    const item = artifactStore.get(id);
+    if (!item) {
+      res.status(404).json({ error: 'Render artifact expired or not found.' });
+      return;
+    }
+    res.setHeader('Content-Type', item.mimeType);
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.send(item.image);
   });
 
   // Streamable HTTP MCP Endpoint (/mcp) — supports stateful sessions + stateless direct calls

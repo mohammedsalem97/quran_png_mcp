@@ -35,13 +35,18 @@ export async function getMetadataSummary(opts: {
     totalPages: 604,
     totalSurahs: 114,
     tajweedSchemes: TAJWEED_SCHEMES,
-    ornamentStyles: ornaments.styles().map((s) => ({
+    ornamentStyles: ornaments.styles().filter((s) => s.surahHeader || s.pageFrame).map((s) => ({
       style: s.style,
       riwayah: s.riwayah,
       lineage: s.lineage,
       hasAyahMark: Boolean(s.ayahMark),
       hasSurahHeader: Boolean(s.surahHeader),
       hasPageFrame: Boolean(s.pageFrame),
+    })),
+    ayahMarkOrnaments: ornaments.ofKind('ayah_mark').map((o) => ({
+      style: o.style,
+      lineage: o.lineage,
+      riwayah: o.riwayah,
     })),
     supportedOrnamentStyleIds: ['native', ...ORNAMENT_STYLES],
     pageInfo,

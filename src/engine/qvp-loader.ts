@@ -16,6 +16,7 @@ import {
   type TajweedSchemeId,
 } from '../types.js';
 import { parseQtd, type ParsedTajweed } from './tajweed.js';
+import { decodeQvoSet } from './frame-tiler.js';
 
 // Polyfill Path2D globally for @quran.ws/engine CanvasRenderer and buildPaths()
 if (typeof globalThis.Path2D === 'undefined') {
@@ -38,6 +39,7 @@ export class QvpDataManager {
   private inflightFetches = new Map<string, Promise<Uint8Array>>();
   private atlasInstance: QvpAtlas | null = null;
   private ornamentsInstance: QvpOrnaments | null = null;
+  private qvoSetInstance: ReturnType<typeof decodeQvoSet> | null = null;
 
   readonly cacheDir: string;
 
@@ -164,6 +166,22 @@ export class QvpDataManager {
       this.ornamentsInstance = engine.loadOrnaments(bytes);
     }
     return this.ornamentsInstance;
+  }
+
+  async getQvoSet(): Promise<ReturnType<typeof decodeQvoSet>> {
+    if (this.qvoSetInstance) return this.qvoSetInstance;
+    if (!this.ornamentsBytesPromise) {
+      const { qvp } = await this.getVersions();
+      this.ornamentsBytesPromise = this.fetchBinaryCached(
+        `qvp/${qvp}/ornaments.qvo`,
+        `${CDN_BASE}/qvp/${qvp}/ornaments.qvo`,
+      );
+    }
+    const bytes = await this.ornamentsBytesPromise;
+    if (!this.qvoSetInstance) {
+      this.qvoSetInstance = decodeQvoSet(bytes);
+    }
+    return this.qvoSetInstance;
   }
 
   async getTajweed(scheme: TajweedSchemeId): Promise<ParsedTajweed> {

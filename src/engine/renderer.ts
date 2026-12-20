@@ -1,4 +1,4 @@
-import { createCanvas, type SKRSContext2D } from '@napi-rs/canvas';
+import { createCanvas, type Canvas, type SKRSContext2D } from '@napi-rs/canvas';
 import {
   CanvasRenderer,
   DECORATION,
@@ -21,6 +21,43 @@ import {
 import { qvpData } from './qvp-loader.js';
 import { applyTajweedToPage, type ParsedTajweed } from './tajweed.js';
 import { escapeXml, normalizeHexColor, pagePathToSvgD, rgbaIntToCss } from './svg-utils.js';
+import { buildTiledPageFrame, decodeQvoSet, measureFrameBorders } from './frame-tiler.js';
+
+type QvoSetType = ReturnType<typeof decodeQvoSet>;
+
+function encodeCanvasImage(
+  canvas: Canvas,
+  opts: RenderOptions,
+  isTransparent: boolean,
+): { buffer: Buffer; mimeType: 'image/png' | 'image/webp' | 'image/jpeg'; extension: 'png' | 'webp' | 'jpg' } {
+  if (opts.format === 'webp') {
+    return {
+      buffer: canvas.encodeSync('webp', opts.quality),
+      mimeType: 'image/webp',
+      extension: 'webp',
+    };
+  }
+  if (opts.format === 'jpeg') {
+    let targetCanvas = canvas;
+    if (isTransparent) {
+      targetCanvas = createCanvas(canvas.width, canvas.height);
+      const tCtx = targetCanvas.getContext('2d');
+      tCtx.fillStyle = '#faf7f0';
+      tCtx.fillRect(0, 0, canvas.width, canvas.height);
+      tCtx.drawImage(canvas, 0, 0);
+    }
+    return {
+      buffer: targetCanvas.encodeSync('jpeg', { quality: opts.quality }),
+      mimeType: 'image/jpeg',
+      extension: 'jpg',
+    };
+  }
+  return {
+    buffer: canvas.encodeSync('png', { compressionLevel: 9 }),
+    mimeType: 'image/png',
+    extension: 'png',
+  };
+}
 
 const ATTRIBUTION_NOTICE =
   'Mushaf vector data & ornaments © King Fahd Glorious Qur’an Printing Complex (KFGQPC, LicenseRef-KFGQPC) via quran.ws/quran-engine (MIT). Digital non-print reuse permitted.';
@@ -90,6 +127,13 @@ function resolveTajweedScheme(val: RenderOptions['tajweed']): TajweedSchemeId | 
   if (val === false || val === 'none') return null;
   if (val === true) return 'dar-al-maarifa';
   return val;
+}
+
+function resolveAyahMarkStyle(opts: RenderOptions): string {
+  if (opts.ayahMarkStyle && opts.ayahMarkStyle !== 'inherit') {
+    return opts.ayahMarkStyle;
+  }
+  return opts.ornamentStyle;
 }
 
 function applyPageStyles(
@@ -333,10 +377,16 @@ export async function renderQuran(rawInput: Partial<RenderOptions>): Promise<Ren
   const parsed = parseReference(opts, atlas);
   const tajweedScheme = resolveTajweedScheme(opts.tajweed);
   const tajweedData = tajweedScheme ? await qvpData.getTajweed(tajweedScheme) : null;
+  const ayahMarkStyle = resolveAyahMarkStyle(opts);
   const needsOrnaments =
-    opts.ornamentStyle !== 'native' &&
-    (opts.includePageFrame || opts.includeSurahHeader || parsed.mode === 'page');
+    (opts.ornamentStyle !== 'native' &&
+      (opts.includePageFrame || opts.includeSurahHeader || parsed.mode === 'page')) ||
+    (opts.includeAyahMarks && ayahMarkStyle !== 'native');
   const ornaments = needsOrnaments ? await qvpData.getOrnaments() : null;
+  const qvoSet =
+    parsed.mode === 'passage' && opts.includePageFrame && opts.ornamentStyle !== 'native'
+      ? await qvpData.getQvoSet()
+      : null;
 
   if (parsed.mode === 'page') {
     return renderFullPage({
@@ -349,6 +399,7 @@ export async function renderQuran(rawInput: Partial<RenderOptions>): Promise<Ren
       tajweedScheme,
       tajweedData,
       ornaments,
+      ayahMarkStyle,
     });
   }
 
@@ -365,6 +416,8 @@ export async function renderQuran(rawInput: Partial<RenderOptions>): Promise<Ren
     tajweedScheme,
     tajweedData,
     ornaments,
+    qvoSet,
+    ayahMarkStyle,
   });
 }
 
@@ -378,8 +431,9 @@ async function renderFullPage(ctxArgs: {
   tajweedScheme: TajweedSchemeId | null;
   tajweedData: ParsedTajweed | null;
   ornaments: QvpOrnaments | null;
+  ayahMarkStyle: string;
 }): Promise<RenderResult> {
-  const { pageNumber, opts, bg, inkColor, isTransparent, atlas, tajweedScheme, tajweedData, ornaments } = ctxArgs;
+  const { pageNumber, opts, bg, inkColor, isTransparent, atlas, tajweedScheme, tajweedData, ornaments, ayahMarkStyle } = ctxArgs;
   const page = await qvpData.loadPage(pageNumber, {
     withLetters: Boolean(tajweedData),
     withWords: false,
@@ -406,14 +460,17 @@ async function renderFullPage(ctxArgs: {
     page.layout(layoutSpec);
 
     let dressApplied = false;
-    if (ornaments && opts.ornamentStyle !== 'native') {
-      const dressSpec: Record<string, unknown> = {
-        ayahMark: opts.includeAyahMarks ? opts.ornamentStyle : null,
-        surahHeader: opts.decoratedSurahHeader ? opts.ornamentStyle : null,
-        pageFrame: opts.includePageFrame ? opts.ornamentStyle : null,
-        lineArt: opts.ornamentLineArt,
-      };
-      if (opts.includePageFrame || opts.decoratedSurahHeader || opts.includeAyahMarks) {
+    if (ornaments) {
+      const useSurahHeader = opts.decoratedSurahHeader && opts.ornamentStyle !== 'native';
+      const usePageFrame = opts.includePageFrame && opts.ornamentStyle !== 'native';
+      const useAyahMark = opts.includeAyahMarks && ayahMarkStyle !== 'native';
+      if (usePageFrame || useSurahHeader || useAyahMark) {
+        const dressSpec: Record<string, unknown> = {
+          ayahMark: useAyahMark ? ayahMarkStyle : null,
+          surahHeader: useSurahHeader ? opts.ornamentStyle : null,
+          pageFrame: usePageFrame ? opts.ornamentStyle : null,
+          lineArt: opts.ornamentLineArt,
+        };
         const info = page.dress(ornaments, dressSpec);
         dressApplied = Boolean(info);
       }
@@ -581,9 +638,13 @@ ${svgLayers.join('\n')}
     const range = atlas.pageRange(pageNumber);
     const surahsOnPage = page.surahs();
     const firstSurah = surahsOnPage[0];
+    const encoded = encodeCanvasImage(canvas, opts, isTransparent);
 
     return {
-      png: canvas.toBuffer('image/png'),
+      image: encoded.buffer,
+      png: encoded.buffer,
+      mimeType: encoded.mimeType,
+      extension: encoded.extension,
       svg,
       metadata: {
         mode: 'page',
@@ -604,7 +665,10 @@ ${svgLayers.join('\n')}
         dpr,
         pixelWidth: pixelW,
         pixelHeight: pixelH,
-        transparent: isTransparent,
+        format: opts.format,
+        quality: opts.quality,
+        fileSizeBytes: encoded.buffer.length,
+        transparent: opts.format === 'jpeg' ? false : isTransparent,
         tajweedScheme,
         ornamentStyle: dressApplied ? opts.ornamentStyle : 'native',
         text: page.text('page'),
@@ -630,6 +694,8 @@ async function renderPassage(ctxArgs: {
   tajweedScheme: TajweedSchemeId | null;
   tajweedData: ParsedTajweed | null;
   ornaments: QvpOrnaments | null;
+  qvoSet: QvoSetType | null;
+  ayahMarkStyle: string;
 }): Promise<RenderResult> {
   const {
     surah,
@@ -644,6 +710,8 @@ async function renderPassage(ctxArgs: {
     tajweedScheme,
     tajweedData,
     ornaments,
+    qvoSet,
+    ayahMarkStyle,
   } = ctxArgs;
 
   const surahInfo = atlas.surah(surah);
@@ -679,11 +747,104 @@ async function renderPassage(ctxArgs: {
     );
 
     const passagePages = passagePageNums.map((n) => loadedPages.get(n)!);
+
+    // Optional dressed ayah medallions for passage mode (supports all 48 ornaments)
+    const ayahMarkDrawsByPage = new Map<
+      number,
+      Array<{ ornamentPath: number; draws: QvpDressDraw[] }>
+    >();
+    const useDressedAyahMarks = Boolean(
+      ornaments && opts.includeAyahMarks && ayahMarkStyle !== 'native',
+    );
+    if (useDressedAyahMarks && ornaments) {
+      for (const p of passagePages) {
+        p.layout({ viewportW: p.width, viewportH: p.height });
+        const dressed = p.dress(ornaments, {
+          ayahMark: ayahMarkStyle,
+          surahHeader: null,
+          pageFrame: null,
+          lineArt: opts.ornamentLineArt,
+        });
+        if (!dressed) continue;
+        anyCustomStyles = true;
+
+        const marks = (
+          p as unknown as {
+            ayahMarks: () => Array<{
+              surah: number;
+              ayah: number;
+              line: number;
+              cx: number;
+              cy: number;
+              ornamentPath: number;
+            }>;
+          }
+        )
+          .ayahMarks()
+          .filter((m) => m.surah === surah && m.ayah >= fromAyah && m.ayah <= toAyah);
+
+        const markList: Array<{ ornamentPath: number; draws: QvpDressDraw[] }> = marks.map((m) => ({
+          ornamentPath: m.ornamentPath,
+          draws: [],
+        }));
+
+        const dg = p.dressGeometry().filter((o) => o.kind === 'ayah_mark');
+        for (const o of dg) {
+          const b = (o.path as unknown as { getBounds: () => [number, number, number, number] }).getBounds();
+          const ox = (b[0] + b[2]) / 2;
+          const oy = (b[1] + b[3]) / 2;
+          let bestIdx = -1;
+          let bestDist = Infinity;
+          for (let i = 0; i < marks.length; i++) {
+            const m = marks[i];
+            if (o.placement !== null && o.placement !== m.line) continue;
+            const d = Math.hypot(ox - m.cx, oy - m.cy);
+            if (d < bestDist) {
+              bestDist = d;
+              bestIdx = i;
+            }
+          }
+          if (bestIdx >= 0 && bestDist < 30) {
+            markList[bestIdx].draws.push(o);
+          }
+        }
+        ayahMarkDrawsByPage.set(p.page, markList);
+      }
+    }
+
     passage = engine.loadPassage(passagePages, surah, fromAyah, toAyah);
 
-    const frameInset = opts.includePageFrame ? Math.max(18, Math.min(34, opts.width * 0.032)) : 0;
-    const totalPad = opts.padding + frameInset;
-    const innerWidth = Math.max(80, opts.width - totalPad * 2);
+    const frameOuterPad = opts.includePageFrame
+      ? Math.max(8, Math.min(20, Math.round(opts.padding * 0.4)))
+      : 0;
+    const frameMeasure =
+      opts.includePageFrame && qvoSet && opts.ornamentStyle !== 'native'
+        ? measureFrameBorders(qvoSet, opts.ornamentStyle, opts.width, frameOuterPad)
+        : null;
+
+    const innerAir = opts.includePageFrame
+      ? Math.max(14, Math.min(28, Math.round(opts.padding * 0.55)))
+      : 0;
+
+    let padLeft = opts.padding;
+    let padRight = opts.padding;
+    let padTop = opts.padding;
+    let padBottom = opts.padding;
+
+    if (frameMeasure) {
+      padLeft = frameOuterPad + frameMeasure.borderLeft + innerAir;
+      padRight = frameOuterPad + frameMeasure.borderRight + innerAir;
+      padTop = frameOuterPad + frameMeasure.borderTop + innerAir;
+      padBottom = frameOuterPad + frameMeasure.borderBottom + innerAir;
+    } else if (opts.includePageFrame) {
+      const geoInset = Math.max(24, Math.min(40, opts.width * 0.036));
+      padLeft += geoInset;
+      padRight += geoInset;
+      padTop += geoInset;
+      padBottom += geoInset;
+    }
+
+    const innerWidth = Math.max(80, opts.width - padLeft - padRight);
 
     const baseScale = (innerWidth / 310) * opts.scale;
     const passageLayout = passage.layout({
@@ -756,14 +917,36 @@ async function renderPassage(ctxArgs: {
             .filter((o) => o.kind === 'surah_header' && o.placement === shBox.line);
         }
 
-        headerBox = opts.decoratedSurahHeader
-          ? { x0: shBox.x0, y0: shBox.y0, x1: shBox.x1, y1: shBox.y1 }
-          : { x0: shBox.titleX0, y0: shBox.titleY0, x1: shBox.titleX1, y1: shBox.titleY1 };
+        // Compute true tight bounding box over both the Surah title and any ornament geometry
+        // so decorated banners on Surah 1 & 2 never overflow past innerWidth or the page frame.
+        let minX = shBox.titleX0;
+        let minY = shBox.titleY0;
+        let maxX = shBox.titleX1;
+        let maxY = shBox.titleY1;
+
+        if (headerDecorPaths.length > 0) {
+          for (const o of headerDecorPaths) {
+            const b = (
+              o.path as unknown as { getBounds: () => [number, number, number, number] }
+            ).getBounds();
+            if (b[0] < minX) minX = b[0];
+            if (b[1] < minY) minY = b[1];
+            if (b[2] > maxX) maxX = b[2];
+            if (b[3] > maxY) maxY = b[3];
+          }
+        } else if (opts.decoratedSurahHeader) {
+          minX = Math.min(minX, shBox.x0);
+          minY = Math.min(minY, shBox.y0);
+          maxX = Math.max(maxX, shBox.x1);
+          maxY = Math.max(maxY, shBox.y1);
+        }
+
+        headerBox = { x0: minX, y0: minY, x1: maxX, y1: maxY };
 
         const rawW = Math.max(1, headerBox.x1 - headerBox.x0);
         const rawH = Math.max(1, headerBox.y1 - headerBox.y0);
         const desiredW = opts.decoratedSurahHeader
-          ? Math.min(innerWidth, Math.max(innerWidth * 0.76, 260))
+          ? Math.min(innerWidth, Math.max(innerWidth * 0.88, Math.min(innerWidth, 260)))
           : Math.min(innerWidth * 0.42, 240);
         headerScale = desiredW / rawW;
         headerBlockH = rawH * headerScale;
@@ -782,12 +965,12 @@ async function renderPassage(ctxArgs: {
       passageLayout.height;
 
     const targetW = opts.width;
-    const targetH = opts.height ?? Math.ceil(naturalContentH + totalPad * 2);
-    const availH = Math.max(40, targetH - totalPad * 2);
+    const targetH = opts.height ?? Math.ceil(naturalContentH + padTop + padBottom);
+    const availH = Math.max(40, targetH - padTop - padBottom);
     const fitK = naturalContentH > availH ? availH / naturalContentH : 1;
 
     const fittedContentH = naturalContentH * fitK;
-    const startY = (targetH - fittedContentH) / 2;
+    const startY = padTop + (availH - fittedContentH) / 2;
 
     const dpr = opts.dpr;
     const pixelW = Math.round(targetW * dpr);
@@ -800,21 +983,35 @@ async function renderPassage(ctxArgs: {
       ctx.fillRect(0, 0, pixelW, pixelH);
     }
 
-    const palette = extractFramePalette(
-      ornaments,
-      opts.ornamentStyle,
-      inkColor,
-      opts.ornamentLineArt,
-    );
-    if (opts.includePageFrame) {
-      drawGeometricFrameCanvas(ctx, targetW, targetH, dpr, palette);
-    }
-
     const svgLayers: string[] = [];
     if (!isTransparent) {
       svgLayers.push(`<rect width="100%" height="100%" fill="${escapeXml(bg)}"/>`);
     }
-    if (opts.includePageFrame) {
+
+    const tiledFrame =
+      opts.includePageFrame && qvoSet && opts.ornamentStyle !== 'native'
+        ? buildTiledPageFrame(
+            qvoSet,
+            opts.ornamentStyle,
+            targetW,
+            targetH,
+            frameOuterPad,
+            opts.ornamentLineArt,
+            inkColor,
+          )
+        : null;
+
+    if (tiledFrame) {
+      tiledFrame.drawCanvas(ctx, dpr);
+      svgLayers.push(tiledFrame.toSvgString());
+    } else if (opts.includePageFrame) {
+      const palette = extractFramePalette(
+        ornaments,
+        opts.ornamentStyle,
+        inkColor,
+        opts.ornamentLineArt,
+      );
+      drawGeometricFrameCanvas(ctx, targetW, targetH, dpr, palette);
       svgLayers.push(geometricFrameSvg(targetW, targetH, palette));
     }
 
@@ -824,7 +1021,7 @@ async function renderPassage(ctxArgs: {
     if (headerBlockH > 0 && headerBox) {
       const hScale = headerScale * fitK;
       const boxW = (headerBox.x1 - headerBox.x0) * hScale;
-      const originX = (targetW - boxW) / 2 - headerBox.x0 * hScale;
+      const originX = padLeft + (innerWidth - boxW) / 2 - headerBox.x0 * hScale;
       const originY = cursorY - headerBox.y0 * hScale;
 
       ctx.save();
@@ -864,7 +1061,7 @@ async function renderPassage(ctxArgs: {
 
     // 2. Draw Basmalah
     if (basmalahLayout) {
-      const bX = (targetW - basmalahLayout.width * fitK) / 2;
+      const bX = padLeft + (innerWidth - basmalahLayout.width * fitK) / 2;
       const scaledBasmalah: QvpPassageLayout =
         fitK === 1 ? basmalahLayout : { ...basmalahLayout, scale: basmalahLayout.scale * fitK };
       drawVectorPassageToCanvas(
@@ -892,10 +1089,50 @@ async function renderPassage(ctxArgs: {
       cursorY += basmalahLayout.height * fitK + gapToPassage * fitK;
     }
 
-    // 3. Draw Passage Ayahs
-    const pX = (targetW - passageLayout.width * fitK) / 2;
+    // 3. Draw Passage Ayahs (dressed ayah_mark medallions behind passage ink)
+    const pX = padLeft + (innerWidth - passageLayout.width * fitK) / 2;
     const scaledPassage: QvpPassageLayout =
       fitK === 1 ? passageLayout : { ...passageLayout, scale: passageLayout.scale * fitK };
+
+    if (useDressedAyahMarks && ayahMarkDrawsByPage.size > 0) {
+      const pScale = scaledPassage.scale;
+      for (const [pageNum, markEntries] of ayahMarkDrawsByPage.entries()) {
+        for (const entry of markEntries) {
+          if (!entry.draws.length) continue;
+          const dr = passageLayout.draws.find(
+            (d) => d.page === pageNum && d.path === entry.ornamentPath,
+          );
+          if (!dr) continue;
+          const pl = scaledPassage.placements[dr.placement];
+          if (!pl) continue;
+
+          const tx = pX + pScale * pl.dx;
+          const ty = cursorY + pScale * pl.dy;
+          const sx = pScale * pl.kx;
+          const sy = pScale * pl.ky;
+
+          ctx.save();
+          ctx.setTransform(dpr * sx, 0, 0, dpr * sy, dpr * tx, dpr * ty);
+          for (const o of entry.draws) {
+            const overrideColor = opts.ornamentLineArt ? inkColor : null;
+            const col = overrideColor ?? css(o.color);
+            if (o.stroke) {
+              ctx.strokeStyle = col;
+              ctx.lineWidth = o.strokeWidth;
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              ctx.stroke(o.path);
+            } else {
+              ctx.fillStyle = col;
+              ctx.fill(o.path, o.evenOdd ? 'evenodd' : 'nonzero');
+            }
+            const svgItem = dressDrawToSvg(o, sx, sy, tx, ty, overrideColor);
+            if (svgItem) svgLayers.push(svgItem);
+          }
+          ctx.restore();
+        }
+      }
+    }
 
     drawVectorPassageToCanvas(
       ctx,
@@ -930,9 +1167,13 @@ ${svgLayers.join('\n')}
         ? `${surah}:${fromAyah}`
         : `${surah}:${fromAyah}-${toAyah}`;
     const text = passage.ayahs.map((a) => `${a.text} ﴿${a.ayah}﴾`).join(' ');
+    const encoded = encodeCanvasImage(canvas, opts, isTransparent);
 
     return {
-      png: canvas.toBuffer('image/png'),
+      image: encoded.buffer,
+      png: encoded.buffer,
+      mimeType: encoded.mimeType,
+      extension: encoded.extension,
       svg,
       metadata: {
         mode: 'passage',
@@ -953,7 +1194,10 @@ ${svgLayers.join('\n')}
         dpr,
         pixelWidth: pixelW,
         pixelHeight: pixelH,
-        transparent: isTransparent,
+        format: opts.format,
+        quality: opts.quality,
+        fileSizeBytes: encoded.buffer.length,
+        transparent: opts.format === 'jpeg' ? false : isTransparent,
         tajweedScheme,
         ornamentStyle: opts.includeSurahHeader || opts.includePageFrame ? opts.ornamentStyle : null,
         text,

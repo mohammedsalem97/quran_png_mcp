@@ -249,7 +249,29 @@ pre {
 .form-stack {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 14px;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+}
+
+.section-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.01em;
+}
+
+.toggle-full {
+  grid-column: 1 / -1;
 }
 
 .segmented {

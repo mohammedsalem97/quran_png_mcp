@@ -11,6 +11,22 @@ const I18N = {
     themeLightLabel: 'فاتح',
     langSwitchText: 'EN',
     settingsTitle: 'إعدادات الآية والتصميم',
+    settingsAutoHint: 'يتم التحديث تلقائياً وبشكل فوري عند تغيير أي خيار',
+    secSourceTitle: '١. اختيار السورة والآيات أو الصفحة',
+    secLayoutTitle: '٢. الأبعاد وتنسيق الخط',
+    secScriptTitle: '٣. التجويد وعلامات المصحف',
+    secOrnamentsTitle: '٤. اسم السورة والزخارف والإطار',
+    secColorsTitle: '٥. الألوان والخلفية',
+    secExportTitle: '٦. الصيغة والجودة وحجم الملف',
+    labelFormat: 'الصيغة',
+    fmtPng: 'PNG (جودة عالية بلا فقد)',
+    fmtWebp: 'WebP (حجم خفيف مع شفافية)',
+    fmtJpeg: 'JPEG (أصغر حجم بدون شفافية)',
+    labelDpr: 'الدقة',
+    dpr2: '2x (فائقة الوضوح)',
+    dpr1: '1x (حجم أخف)',
+    dpr3: '3x (أقصى وضوح)',
+    labelQuality: 'الجودة (WebP/JPG)',
     presetKursi: 'آية الكرسي',
     presetFatihah: 'سورة الفاتحة',
     presetIkhlas: 'الإخلاص مزخرفة',
@@ -37,7 +53,12 @@ const I18N = {
     tajweedLafz: 'لفظ نور (١٣ سطراً)',
     tajweed16: 'مصحف التجويد ١٦ سطراً',
     tajweedQuranCom: 'ألوان Quran.com',
-    labelOrnamentStyle: 'نمط الزخرفة',
+    labelOrnamentStyle: 'نمط زخرفة المصحف',
+    labelAyahMarkStyle: 'زخرفة علامة الآية (٤٨ شكلاً)',
+    ayahMarkInherit: 'حسب نمط المصحف المختار',
+    ayahMarkNative: 'علامة مصحف المدينة الأصلية',
+    ayahMarkGroupMushaf: 'زخارف المصاحف (٨)',
+    ayahMarkGroupFont: 'زخارف الخطوط الإسلامية (٤٠)',
     ornHafsAdi: 'مصحف حفص العادي',
     ornMadinahKabir: 'مصحف المدينة الكبير',
     ornMadinahMumtaza: 'مصحف المدينة الممتازة',
@@ -50,14 +71,14 @@ const I18N = {
     toggleTashkeel: 'التشكيل والحركات',
     toggleAyahMarks: 'أرقام وعلامات الآيات',
     toggleBasmalah: 'إضافة البسملة',
-    toggleSurahHeader: 'عنوان السورة',
-    toggleDecoratedHeader: 'زخرفة رأس السورة',
+    toggleSurahHeader: 'اسم السورة',
+    toggleDecoratedHeader: 'زخرفة اسم السورة',
     togglePageFrame: 'إطار الصفحة المزخرف',
-    toggleLineArt: 'زخارف خطية أحادية',
+    toggleLineArt: 'زخارف خطية أحادية اللون',
     toggleTransparent: 'خلفية PNG شفافة',
     labelInkColor: 'لون الخط الأساسي',
     labelBgColor: 'لون الخلفية (عند إلغاء الشفافية)',
-    btnRender: 'توليد الصورة الآن',
+    btnRender: 'تحديث وتوليد الصورة',
     previewTitleDefault: 'المعاينة الحية',
     btnDownloadPng: 'تحميل PNG',
     btnDownloadSvg: 'تحميل SVG',
@@ -94,6 +115,22 @@ const I18N = {
     themeLightLabel: 'Light',
     langSwitchText: 'العربية',
     settingsTitle: 'Verse & Composition Settings',
+    settingsAutoHint: 'Updates live as you adjust any option',
+    secSourceTitle: '1. Source & Verses',
+    secLayoutTitle: '2. Dimensions & Typography',
+    secScriptTitle: '3. Tajweed & Script Marks',
+    secOrnamentsTitle: '4. Surah Name & Ornaments',
+    secColorsTitle: '5. Colors & Background',
+    secExportTitle: '6. Output Format & Size',
+    labelFormat: 'Format',
+    fmtPng: 'PNG (Lossless)',
+    fmtWebp: 'WebP (Light + Transparent)',
+    fmtJpeg: 'JPEG (Smallest Opaque)',
+    labelDpr: 'Resolution',
+    dpr2: '2x (Ultra Sharp)',
+    dpr1: '1x (Light Size)',
+    dpr3: '3x (Max Detail)',
+    labelQuality: 'Quality (WebP/JPG)',
     presetKursi: 'Ayat al-Kursi',
     presetFatihah: 'Al-Fatihah',
     presetIkhlas: 'Ornate Al-Ikhlas',
@@ -120,7 +157,12 @@ const I18N = {
     tajweedLafz: 'Lafz-e-Noor (13-line)',
     tajweed16: '16 Line Tajweed Quran',
     tajweedQuranCom: 'Quran.com Colors',
-    labelOrnamentStyle: 'Ornament Style',
+    labelOrnamentStyle: 'Mushaf Ornament Style',
+    labelAyahMarkStyle: 'Ayah Medallion Ornament (48)',
+    ayahMarkInherit: 'Follow Mushaf Style',
+    ayahMarkNative: 'Printed KFGQPC Ring',
+    ayahMarkGroupMushaf: 'Mushaf Medallions (8)',
+    ayahMarkGroupFont: 'Calligraphic Font Medallions (40)',
     ornHafsAdi: 'Hafs Ordinary Mushaf',
     ornMadinahKabir: 'Madinah Large',
     ornMadinahMumtaza: 'Madinah Mumtaza',
@@ -133,10 +175,10 @@ const I18N = {
     toggleTashkeel: 'Tashkeel (Diacritics)',
     toggleAyahMarks: 'Ayah Number Medallions',
     toggleBasmalah: 'Include Basmalah',
-    toggleSurahHeader: 'Surah Header',
-    toggleDecoratedHeader: 'Decorated Surah Banner',
+    toggleSurahHeader: 'Surah Name',
+    toggleDecoratedHeader: 'Decorated Surah Name',
     togglePageFrame: 'Ornate Page Frame',
-    toggleLineArt: 'Monochrome Line Art',
+    toggleLineArt: 'Monochrome Line Art Ornaments',
     toggleTransparent: 'Transparent PNG Background',
     labelInkColor: 'Primary Ink Color',
     labelBgColor: 'Background Color (when opaque)',
@@ -172,10 +214,13 @@ const state = {
   theme: localStorage.getItem('quran-png-mcp:theme') || 'dark',
   mode: 'passage',
   surahs: [],
+  ayahMarkOrnaments: [],
   qvpVersion: null,
   lastRenderMeta: null,
   lastElapsedMs: null,
   lastApiQuery: '',
+  debounceTimer: null,
+  abortCtrl: null,
 };
 
 const els = {
@@ -197,6 +242,7 @@ const els = {
   alignSelect: document.getElementById('alignSelect'),
   tajweedSelect: document.getElementById('tajweedSelect'),
   ornamentSelect: document.getElementById('ornamentSelect'),
+  ayahMarkSelect: document.getElementById('ayahMarkSelect'),
   includeTashkeel: document.getElementById('includeTashkeel'),
   includeAyahMarks: document.getElementById('includeAyahMarks'),
   includeBasmalah: document.getElementById('includeBasmalah'),
@@ -209,6 +255,9 @@ const els = {
   inkColorHex: document.getElementById('inkColorHex'),
   bgColor: document.getElementById('bgColor'),
   bgColorHex: document.getElementById('bgColorHex'),
+  formatSelect: document.getElementById('formatSelect'),
+  dprSelect: document.getElementById('dprSelect'),
+  qualityInput: document.getElementById('qualityInput'),
   renderForm: document.getElementById('renderForm'),
   previewStage: document.getElementById('previewStage'),
   loadingOverlay: document.getElementById('loadingOverlay'),
@@ -240,6 +289,37 @@ function populateSurahSelect() {
   els.surahSelect.value = current;
 }
 
+function populateAyahMarkSelect() {
+  const current = els.ayahMarkSelect.value || 'inherit';
+  const mushaf = state.ayahMarkOrnaments.filter((o) => o.lineage === 'scan');
+  const fonts = state.ayahMarkOrnaments.filter((o) => o.lineage === 'font');
+
+  const baseOptions = `
+    <option value="inherit">${t('ayahMarkInherit')}</option>
+    <option value="native">${t('ayahMarkNative')}</option>
+  `;
+  const mushafGroup = mushaf.length
+    ? `<optgroup label="${t('ayahMarkGroupMushaf')}">${mushaf
+        .map((o) => `<option value="${o.style}">${o.style}</option>`)
+        .join('')}</optgroup>`
+    : '';
+  const fontGroup = fonts.length
+    ? `<optgroup label="${t('ayahMarkGroupFont')}">${fonts
+        .map((o) => `<option value="${o.style}">${o.style}</option>`)
+        .join('')}</optgroup>`
+    : '';
+
+  els.ayahMarkSelect.innerHTML = baseOptions + mushafGroup + fontGroup;
+  els.ayahMarkSelect.value = current;
+}
+
+function formatBytes(bytes) {
+  if (!bytes) return '';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
 function updatePreviewLabels() {
   if (!state.lastRenderMeta) return;
   const m = state.lastRenderMeta;
@@ -251,7 +331,11 @@ function updatePreviewLabels() {
   } else {
     els.previewTitle.textContent = m.citation;
   }
-  els.previewMeta.textContent = `${m.width}×${m.height}px (${m.pixelWidth}×${m.pixelHeight} @2x) · ${state.lastElapsedMs}ms`;
+  const sizeStr = m.fileSizeBytes ? ` · ${formatBytes(m.fileSizeBytes)}` : '';
+  const fmtStr = (m.format || 'png').toUpperCase();
+  els.previewMeta.textContent = `${m.width}×${m.height}px (${m.pixelWidth}×${m.pixelHeight} @${m.dpr}x) · ${fmtStr}${sizeStr} · ${state.lastElapsedMs}ms`;
+  els.downloadPngBtn.textContent =
+    state.lang === 'ar' ? `تحميل ${fmtStr}` : `Download ${fmtStr}`;
 }
 
 function applyTheme(theme) {
@@ -287,6 +371,7 @@ function applyLanguage(lang) {
   }
   applyTheme(state.theme);
   populateSurahSelect();
+  populateAyahMarkSelect();
   updatePreviewLabels();
 }
 
@@ -317,9 +402,14 @@ function buildPayload() {
     ornamentLineArt: els.ornamentLineArt.checked,
     background: els.transparentBg.checked ? 'transparent' : els.bgColorHex.value,
     inkColor: els.inkColorHex.value,
-    dpr: 2,
+    dpr: Number(els.dprSelect.value) || 2,
+    format: els.formatSelect.value || 'png',
+    quality: Number(els.qualityInput.value) || 85,
   };
 
+  if (els.ayahMarkSelect.value && els.ayahMarkSelect.value !== 'inherit') {
+    payload.ayahMarkStyle = els.ayahMarkSelect.value;
+  }
   if (els.heightInput.value.trim()) {
     payload.height = Number(els.heightInput.value);
   }
@@ -343,13 +433,29 @@ function payloadToQueryString(payload) {
   return params.toString();
 }
 
+function scheduleRender(delayMs = 80) {
+  if (state.debounceTimer) clearTimeout(state.debounceTimer);
+  state.debounceTimer = setTimeout(() => {
+    if (els.renderForm.checkValidity()) {
+      void runRender();
+    }
+  }, delayMs);
+}
+
 async function runRender() {
+  if (state.abortCtrl) {
+    state.abortCtrl.abort();
+  }
+  const ctrl = new AbortController();
+  state.abortCtrl = ctrl;
+
   const payload = buildPayload();
   els.loadingOverlay.classList.remove('hidden');
   els.mcpCallPreview.textContent = JSON.stringify(payload, null, 2);
 
+  const ext = payload.format === 'jpeg' ? 'jpg' : payload.format;
   const qs = payloadToQueryString(payload);
-  state.lastApiQuery = `${location.origin}/api/render.png?${qs}`;
+  state.lastApiQuery = `${location.origin}/api/render.${ext}?${qs}`;
 
   const started = performance.now();
   try {
@@ -357,6 +463,7 @@ async function runRender() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
+      signal: ctrl.signal,
     });
     const data = await res.json();
     if (!res.ok) {
@@ -366,8 +473,11 @@ async function runRender() {
     state.lastElapsedMs = Math.round(performance.now() - started);
     state.lastRenderMeta = data.metadata;
 
-    els.previewImg.src = `data:image/png;base64,${data.pngBase64}`;
-    els.downloadPngBtn.href = data.pngUrl;
+    const mime = data.mimeType || 'image/png';
+    const b64 = data.imageBase64 || data.pngBase64;
+    els.previewImg.src = `data:${mime};base64,${b64}`;
+    els.downloadPngBtn.href = data.imageUrl || data.pngUrl;
+    els.downloadPngBtn.download = `quran.${data.extension || 'png'}`;
     els.downloadSvgBtn.href = data.svgUrl;
     updatePreviewLabels();
 
@@ -375,9 +485,12 @@ async function runRender() {
     els.previewStage.classList.toggle('checkerboard', data.metadata.transparent);
     els.previewStage.style.backgroundColor = data.metadata.transparent ? '' : payload.background;
   } catch (err) {
+    if (err && err.name === 'AbortError') return;
     els.previewMeta.textContent = t('renderError')(err.message);
   } finally {
-    els.loadingOverlay.classList.add('hidden');
+    if (state.abortCtrl === ctrl) {
+      els.loadingOverlay.classList.add('hidden');
+    }
   }
 }
 
@@ -391,6 +504,7 @@ function applyPreset(name) {
     els.widthInput.value = '1080';
     els.heightInput.value = '';
     els.tajweedSelect.value = 'dar-al-maarifa';
+    els.ayahMarkSelect.value = 'inherit';
     els.includeBasmalah.checked = false;
     els.includeSurahHeader.checked = false;
     els.includePageFrame.checked = false;
@@ -405,6 +519,7 @@ function applyPreset(name) {
     els.widthInput.value = '1000';
     els.heightInput.value = '';
     els.tajweedSelect.value = 'dar-al-maarifa';
+    els.ayahMarkSelect.value = 'inherit';
     els.includeBasmalah.checked = false;
     els.includeSurahHeader.checked = true;
     els.decoratedSurahHeader.checked = true;
@@ -422,6 +537,7 @@ function applyPreset(name) {
     els.widthInput.value = '900';
     els.heightInput.value = '';
     els.tajweedSelect.value = 'none';
+    els.ayahMarkSelect.value = 'font-003-regular';
     els.includeBasmalah.checked = true;
     els.includeSurahHeader.checked = true;
     els.decoratedSurahHeader.checked = true;
@@ -435,6 +551,7 @@ function applyPreset(name) {
     els.widthInput.value = '1000';
     els.heightInput.value = '';
     els.tajweedSelect.value = 'dar-al-maarifa';
+    els.ayahMarkSelect.value = 'inherit';
     els.includeSurahHeader.checked = true;
     els.decoratedSurahHeader.checked = true;
     els.includePageFrame.checked = true;
@@ -452,6 +569,8 @@ function syncColorInputs() {
   const transparent = els.transparentBg.checked;
   els.bgColor.disabled = transparent;
   els.bgColorHex.disabled = transparent;
+  const isLossy = els.formatSelect.value !== 'png';
+  els.qualityInput.disabled = !isLossy;
 }
 
 function populateSnippets() {
@@ -508,13 +627,12 @@ async function init() {
   els.themeToggleBtn.addEventListener('click', () => {
     const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
     applyTheme(nextTheme);
-    // Keep preview ink crisp in dark mode when background is transparent unless user customized ink
     if (els.transparentBg.checked) {
       const nextInk = nextTheme === 'dark' ? '#f3ede0' : '#171412';
       if (els.inkColorHex.value === '#171412' || els.inkColorHex.value === '#f3ede0') {
         els.inkColor.value = nextInk;
         els.inkColorHex.value = nextInk;
-        void runRender();
+        scheduleRender(50);
       }
     }
   });
@@ -529,33 +647,49 @@ async function init() {
     els.healthBadge.classList.add('ready');
 
     state.surahs = meta.surahs;
+    state.ayahMarkOrnaments = meta.ayahMarkOrnaments || [];
     populateSurahSelect();
+    populateAyahMarkSelect();
   } catch {
     els.healthBadge.textContent = t('statusError');
   }
 
   document.querySelectorAll('.seg-btn').forEach((btn) => {
-    btn.addEventListener('click', () => setMode(btn.dataset.mode));
+    btn.addEventListener('click', () => {
+      setMode(btn.dataset.mode);
+      scheduleRender(40);
+    });
   });
   document.querySelectorAll('[data-preset]').forEach((btn) => {
     btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
   });
 
-  els.transparentBg.addEventListener('change', syncColorInputs);
+  els.transparentBg.addEventListener('change', () => {
+    syncColorInputs();
+    scheduleRender(40);
+  });
+  els.formatSelect.addEventListener('change', () => {
+    syncColorInputs();
+    scheduleRender(40);
+  });
   els.inkColor.addEventListener('input', () => {
     els.inkColorHex.value = els.inkColor.value;
+    scheduleRender(120);
   });
   els.inkColorHex.addEventListener('input', () => {
-    if (/^#[0-9a-fA-F]{6}$/.test(els.inkColorHex.value)) {
-      els.inkColor.value = els.inkColorHex.value;
+    if (/^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(els.inkColorHex.value)) {
+      els.inkColor.value = els.inkColorHex.value.slice(0, 7);
+      scheduleRender(220);
     }
   });
   els.bgColor.addEventListener('input', () => {
     els.bgColorHex.value = els.bgColor.value;
+    scheduleRender(120);
   });
   els.bgColorHex.addEventListener('input', () => {
-    if (/^#[0-9a-fA-F]{6}$/.test(els.bgColorHex.value)) {
-      els.bgColor.value = els.bgColorHex.value;
+    if (/^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(els.bgColorHex.value)) {
+      els.bgColor.value = els.bgColorHex.value.slice(0, 7);
+      scheduleRender(220);
     }
   });
 
@@ -566,6 +700,28 @@ async function init() {
       els.toAyah.max = String(info.ayahCount);
       els.fromAyah.value = '1';
       els.toAyah.value = String(Math.min(info.ayahCount, 5));
+    }
+    scheduleRender(40);
+  });
+
+  // Real-time auto-render for all selects, checkboxes, and numeric inputs
+  els.renderForm.addEventListener('change', (e) => {
+    const target = e.target;
+    if (
+      target === els.surahSelect ||
+      target === els.transparentBg ||
+      target === els.inkColor ||
+      target === els.bgColor
+    ) {
+      return;
+    }
+    scheduleRender(40);
+  });
+
+  els.renderForm.addEventListener('input', (e) => {
+    const target = e.target;
+    if (target instanceof HTMLInputElement && target.type === 'number') {
+      scheduleRender(300);
     }
   });
 

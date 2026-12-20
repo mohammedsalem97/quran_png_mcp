@@ -166,7 +166,11 @@ export const RenderOptionsSchema = z.object({
       'mushaf-sousi',
     ])
     .default('mushaf-hafs-adi')
-    .describe('Ornament style used for decorated Surah headers, page borders, and dressed mushaf pages.'),
+    .describe('Mushaf ornament suite used for decorated Surah names, page borders, and default ayah medallions.'),
+  ayahMarkStyle: z
+    .string()
+    .optional()
+    .describe('Optional ornament override specifically for ayah medallions (e.g. "inherit", "native", a mushaf style, or any of the 40 font markers like "font-003-regular").'),
   ornamentLineArt: z
     .boolean()
     .default(false)
@@ -204,13 +208,29 @@ export const RenderOptionsSchema = z.object({
     .min(1)
     .max(3)
     .default(2)
-    .describe('Supersampling pixel ratio (1-3, default 2 for sharp vector rasterization).'),
+    .describe('Supersampling pixel ratio (1-3, default 2 for sharp vector rasterization; use 1 for lighter files).'),
+  format: z
+    .enum(['png', 'webp', 'jpeg'])
+    .default('png')
+    .describe('Raster output format: "png" (lossless, default), "webp" (4-5x smaller with transparency), or "jpeg".'),
+  quality: z
+    .number()
+    .int()
+    .min(10)
+    .max(100)
+    .default(85)
+    .describe('Compression quality (10-100) for "webp" and "jpeg" formats.'),
 });
 
 export type RenderOptions = z.infer<typeof RenderOptionsSchema>;
 
 export interface RenderResult {
+  /** Encoded image bytes (PNG, WebP, or JPEG depending on opts.format). */
+  image: Buffer;
+  /** Alias for image bytes when format is PNG (kept for backwards compatibility). */
   png: Buffer;
+  mimeType: 'image/png' | 'image/webp' | 'image/jpeg';
+  extension: 'png' | 'webp' | 'jpg';
   svg: string;
   metadata: {
     mode: 'passage' | 'page';
@@ -231,6 +251,9 @@ export interface RenderResult {
     dpr: number;
     pixelWidth: number;
     pixelHeight: number;
+    format: 'png' | 'webp' | 'jpeg';
+    quality: number;
+    fileSizeBytes: number;
     transparent: boolean;
     tajweedScheme: string | null;
     ornamentStyle: string | null;

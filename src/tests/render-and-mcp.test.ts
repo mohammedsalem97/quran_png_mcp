@@ -31,7 +31,7 @@ test('renders Ayat al-Kursi (2:255) as transparent PNG with Tajweed and exact di
   assert.ok(res.svg.includes('<path'));
 });
 
-test('renders Surah Ikhlas (112:1-4) with decorated Surah Header, Basmalah, and Page Frame', async () => {
+test('renders Surah Ikhlas (112:1-4) with decorated Surah Header, Basmalah, custom font ayahMarkStyle, and Page Frame', async () => {
   const res = await renderQuran({
     surah: 112,
     fromAyah: 1,
@@ -42,6 +42,7 @@ test('renders Surah Ikhlas (112:1-4) with decorated Surah Header, Basmalah, and 
     includeBasmalah: true,
     includePageFrame: true,
     ornamentStyle: 'mushaf-hafs-adi',
+    ayahMarkStyle: 'font-003-regular',
     tajweed: false,
     includeTashkeel: false,
     background: '#faf7f0',
@@ -54,8 +55,17 @@ test('renders Surah Ikhlas (112:1-4) with decorated Surah Header, Basmalah, and 
   assert.ok(res.svg.includes('fill="#faf7f0"'));
 });
 
-test('renders full Mushaf page 1 with dressed ornaments and Tajweed', async () => {
-  const res = await renderQuran({
+test('getMetadataSummary returns 114 surahs, 8 mushaf styles, and 48 ayahMarkOrnaments', async () => {
+  const meta = await getMetadataSummary();
+  assert.equal(meta.totalSurahs, 114);
+  assert.equal(meta.totalPages, 604);
+  assert.equal(meta.surahs.length, 114);
+  assert.equal(meta.ornamentStyles.length, 8);
+  assert.equal(meta.ayahMarkOrnaments.length, 48);
+});
+
+test('renders full Mushaf page 1 in PNG and lighter WebP formats', async () => {
+  const resPng = await renderQuran({
     mode: 'page',
     pageNumber: 1,
     width: 700,
@@ -67,10 +77,30 @@ test('renders full Mushaf page 1 with dressed ornaments and Tajweed', async () =
     background: '#ffffff',
   });
 
-  assert.equal(res.png.subarray(0, 8).equals(PNG_MAGIC), true);
-  assert.equal(res.metadata.mode, 'page');
-  assert.deepEqual(res.metadata.pageNumbers, [1]);
-  assert.ok(res.metadata.width === 700);
+  assert.equal(resPng.png.subarray(0, 8).equals(PNG_MAGIC), true);
+  assert.equal(resPng.metadata.mode, 'page');
+  assert.deepEqual(resPng.metadata.pageNumbers, [1]);
+  assert.equal(resPng.metadata.width, 700);
+  assert.equal(resPng.metadata.format, 'png');
+
+  const resWebp = await renderQuran({
+    mode: 'page',
+    pageNumber: 1,
+    width: 700,
+    tajweed: 'dar-al-maarifa',
+    includeSurahHeader: true,
+    decoratedSurahHeader: true,
+    includePageFrame: true,
+    ornamentStyle: 'mushaf-hafs-adi',
+    background: '#ffffff',
+    format: 'webp',
+    quality: 80,
+  });
+
+  assert.equal(resWebp.mimeType, 'image/webp');
+  assert.equal(resWebp.extension, 'webp');
+  assert.equal(resWebp.image.subarray(0, 4).toString('ascii'), 'RIFF');
+  assert.ok(resWebp.image.length < resPng.image.length * 0.5, 'WebP should be much lighter than PNG');
 });
 
 test('searchQuranText supports loose spelling (الرحمان -> الرحمن)', async () => {
@@ -79,13 +109,7 @@ test('searchQuranText supports loose spelling (الرحمان -> الرحمن)',
   assert.equal(result.matches[0].surah, 1);
 });
 
-test('getMetadataSummary returns 114 surahs and ornament styles', async () => {
-  const meta = await getMetadataSummary();
-  assert.equal(meta.totalSurahs, 114);
-  assert.equal(meta.totalPages, 604);
-  assert.equal(meta.surahs.length, 114);
-  assert.ok(meta.ornamentStyles.length >= 8);
-});
+// metadata test merged above
 
 test('Express HTTP server + Streamable HTTP MCP endpoint work end-to-end', async () => {
   const app = createApp();
