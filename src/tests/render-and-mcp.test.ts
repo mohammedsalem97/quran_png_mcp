@@ -27,6 +27,8 @@ test('renders Ayat al-Kursi (2:255) as transparent PNG with Tajweed and exact di
   assert.equal(res.metadata.pixelHeight, 1200);
   assert.equal(res.metadata.transparent, true);
   assert.equal(res.metadata.tajweedScheme, 'dar-al-maarifa');
+  assert.equal(res.metadata.filename, 'Quran_PNG_MCP_Surah_002_Baqarah_Ayah_255_Hafs.png');
+  assert.equal(res.metadata.svgFilename, 'Quran_PNG_MCP_Surah_002_Baqarah_Ayah_255_Hafs.svg');
   assert.ok(res.svg.includes('<svg'));
   assert.ok(res.svg.includes('<path'));
 });
@@ -52,6 +54,7 @@ test('renders Surah Ikhlas (112:1-4) with decorated Surah Header, Basmalah, cust
   assert.equal(res.metadata.citation, '112:1-4');
   assert.equal(res.metadata.transparent, false);
   assert.equal(res.metadata.ornamentStyle, 'mushaf-hafs-adi');
+  assert.equal(res.metadata.filename, 'Quran_PNG_MCP_Surah_112_Ikhlas_Ayahs_1-4_Hafs.png');
   assert.ok(res.svg.includes('fill="#faf7f0"'));
 });
 
@@ -130,6 +133,10 @@ test('Express HTTP server + Streamable HTTP MCP endpoint work end-to-end', async
     const pngRes = await fetch(`${baseUrl}/api/render.png?reference=112:1-4&width=480&tajweed=none`);
     assert.equal(pngRes.status, 200);
     assert.equal(pngRes.headers.get('content-type'), 'image/png');
+    assert.equal(
+      pngRes.headers.get('content-disposition'),
+      'inline; filename="Quran_PNG_MCP_Surah_112_Ikhlas_Ayahs_1-4_Hafs.png"',
+    );
     const pngBuf = Buffer.from(await pngRes.arrayBuffer());
     assert.equal(pngBuf.subarray(0, 8).equals(PNG_MAGIC), true);
 

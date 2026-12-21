@@ -5,6 +5,8 @@ export interface StoredArtifact {
   image: Buffer;
   mimeType: 'image/png' | 'image/webp' | 'image/jpeg';
   extension: 'png' | 'webp' | 'jpg';
+  filename: string;
+  svgFilename: string;
   svg: string;
   citation: string;
   createdAt: number;
@@ -28,6 +30,8 @@ export class RenderArtifactStore {
     citation: string,
     mimeType: 'image/png' | 'image/webp' | 'image/jpeg' = 'image/png',
     extension: 'png' | 'webp' | 'jpg' = 'png',
+    filename = `Quran_PNG_MCP.${extension}`,
+    svgFilename = 'Quran_PNG_MCP.svg',
   ): StoredArtifact {
     const id = crypto.randomBytes(8).toString('hex');
     const artifact: StoredArtifact = {
@@ -35,6 +39,8 @@ export class RenderArtifactStore {
       image,
       mimeType,
       extension,
+      filename,
+      svgFilename,
       svg,
       citation,
       createdAt: Date.now(),

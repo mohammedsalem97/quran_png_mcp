@@ -32,6 +32,8 @@ export function createQuranMcpServer(ctx: McpServerContext = {}): McpServer {
         result.metadata.citation,
         result.mimeType,
         result.extension,
+        result.metadata.filename,
+        result.metadata.svgFilename,
       );
       const imgBase64 = result.image.toString('base64');
 
@@ -81,6 +83,8 @@ export function createQuranMcpServer(ctx: McpServerContext = {}): McpServer {
         result.metadata.citation,
         result.mimeType,
         result.extension,
+        result.metadata.filename,
+        result.metadata.svgFilename,
       );
       const downloadLinks = ctx.publicBaseUrl
         ? {

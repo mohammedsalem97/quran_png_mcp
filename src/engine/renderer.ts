@@ -25,6 +25,59 @@ import { buildTiledPageFrame, decodeQvoSet, measureFrameBorders } from './frame-
 
 type QvoSetType = ReturnType<typeof decodeQvoSet>;
 
+const ORNAMENT_RIWAYAH_SLUG: Record<string, string> = {
+  'mushaf-qalon': 'Qalon',
+  'mushaf-warsh': 'Warsh',
+  'mushaf-douri': 'Douri',
+  'mushaf-shubah': 'Shubah',
+  'mushaf-sousi': 'Sousi',
+};
+
+function sanitizeSlug(s: string): string {
+  return s
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function buildRenderFilenames(params: {
+  mode: 'passage' | 'page';
+  surahNumber?: number;
+  surahLatin?: string;
+  fromAyah?: number;
+  toAyah?: number;
+  pageNumber?: number;
+  ornamentStyle: string | null;
+  extension: 'png' | 'webp' | 'jpg';
+}): { filename: string; svgFilename: string } {
+  const parts = ['Quran_PNG_MCP'];
+
+  if (params.mode === 'page' && params.pageNumber) {
+    parts.push(`Page_${String(params.pageNumber).padStart(3, '0')}`);
+  }
+  if (params.surahNumber) {
+    const sPad = String(params.surahNumber).padStart(3, '0');
+    const slug = params.surahLatin ? `_${sanitizeSlug(params.surahLatin)}` : '';
+    parts.push(`Surah_${sPad}${slug}`);
+  }
+  if (params.mode === 'passage' && params.fromAyah) {
+    if (params.toAyah && params.toAyah !== params.fromAyah) {
+      parts.push(`Ayahs_${params.fromAyah}-${params.toAyah}`);
+    } else {
+      parts.push(`Ayah_${params.fromAyah}`);
+    }
+  }
+
+  // Mushaf script riwayah is Hafs; append ornament riwayah when a non-Hafs ornament style is dressed
+  const ornRiwayah = params.ornamentStyle ? ORNAMENT_RIWAYAH_SLUG[params.ornamentStyle] : undefined;
+  parts.push(ornRiwayah ? `Hafs_${ornRiwayah}` : 'Hafs');
+
+  const stem = parts.join('_');
+  return {
+    filename: `${stem}.${params.extension}`,
+    svgFilename: `${stem}.svg`,
+  };
+}
+
 function encodeCanvasImage(
   canvas: Canvas,
   opts: RenderOptions,
@@ -639,6 +692,15 @@ ${svgLayers.join('\n')}
     const surahsOnPage = page.surahs();
     const firstSurah = surahsOnPage[0];
     const encoded = encodeCanvasImage(canvas, opts, isTransparent);
+    const appliedOrnament = dressApplied ? opts.ornamentStyle : 'native';
+    const { filename, svgFilename } = buildRenderFilenames({
+      mode: 'page',
+      pageNumber,
+      surahNumber: firstSurah?.number,
+      surahLatin: firstSurah?.latin,
+      ornamentStyle: appliedOrnament,
+      extension: encoded.extension,
+    });
 
     return {
       image: encoded.buffer,
@@ -668,9 +730,11 @@ ${svgLayers.join('\n')}
         format: opts.format,
         quality: opts.quality,
         fileSizeBytes: encoded.buffer.length,
+        filename,
+        svgFilename,
         transparent: opts.format === 'jpeg' ? false : isTransparent,
         tajweedScheme,
-        ornamentStyle: dressApplied ? opts.ornamentStyle : 'native',
+        ornamentStyle: appliedOrnament,
         text: page.text('page'),
         notes: [],
         attribution: ATTRIBUTION_NOTICE,
@@ -1168,6 +1232,19 @@ ${svgLayers.join('\n')}
         : `${surah}:${fromAyah}-${toAyah}`;
     const text = passage.ayahs.map((a) => `${a.text} ﴿${a.ayah}﴾`).join(' ');
     const encoded = encodeCanvasImage(canvas, opts, isTransparent);
+    const appliedOrnament =
+      opts.includeSurahHeader || opts.includePageFrame || useDressedAyahMarks
+        ? opts.ornamentStyle
+        : null;
+    const { filename, svgFilename } = buildRenderFilenames({
+      mode: 'passage',
+      surahNumber: surahInfo.number,
+      surahLatin: surahInfo.latin,
+      fromAyah,
+      toAyah,
+      ornamentStyle: appliedOrnament,
+      extension: encoded.extension,
+    });
 
     return {
       image: encoded.buffer,
@@ -1197,9 +1274,11 @@ ${svgLayers.join('\n')}
         format: opts.format,
         quality: opts.quality,
         fileSizeBytes: encoded.buffer.length,
+        filename,
+        svgFilename,
         transparent: opts.format === 'jpeg' ? false : isTransparent,
         tajweedScheme,
-        ornamentStyle: opts.includeSurahHeader || opts.includePageFrame ? opts.ornamentStyle : null,
+        ornamentStyle: appliedOrnament,
         text,
         notes,
         attribution: ATTRIBUTION_NOTICE,

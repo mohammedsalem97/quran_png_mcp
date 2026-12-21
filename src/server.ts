@@ -148,6 +148,8 @@ export function createApp() {
         result.metadata.citation,
         result.mimeType,
         result.extension,
+        result.metadata.filename,
+        result.metadata.svgFilename,
       );
       const base = getPublicBaseUrl(req);
       const imageUrl = `${base}/renders/${artifact.id}.${result.extension}`;
@@ -168,6 +170,11 @@ export function createApp() {
     }
   });
 
+  const contentDisposition = (req: Request, filename: string) => {
+    const asAttachment = req.query.download === '1' || req.query.download === 'true';
+    return `${asAttachment ? 'attachment' : 'inline'}; filename="${filename}"`;
+  };
+
   // Direct raster render endpoints (PNG / WebP / JPEG via GET or POST)
   const makeRasterHandler = (forcedFormat?: 'png' | 'webp' | 'jpeg') => async (
     req: Request,
@@ -183,6 +190,7 @@ export function createApp() {
       }
       const result = await renderQuran(rawOpts);
       res.setHeader('Content-Type', result.mimeType);
+      res.setHeader('Content-Disposition', contentDisposition(req, result.metadata.filename));
       res.setHeader('Cache-Control', 'public, max-age=3600');
       res.send(result.image);
     } catch (err) {
@@ -208,6 +216,7 @@ export function createApp() {
           : (req.body ?? {});
       const result = await renderQuran(opts);
       res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+      res.setHeader('Content-Disposition', contentDisposition(req, result.metadata.svgFilename));
       res.setHeader('Cache-Control', 'public, max-age=3600');
       res.send(result.svg);
     } catch (err) {
@@ -225,6 +234,7 @@ export function createApp() {
       return;
     }
     res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+    res.setHeader('Content-Disposition', contentDisposition(req, item.svgFilename));
     res.setHeader('Cache-Control', 'public, max-age=86400');
     res.send(item.svg);
   });
@@ -237,6 +247,7 @@ export function createApp() {
       return;
     }
     res.setHeader('Content-Type', item.mimeType);
+    res.setHeader('Content-Disposition', contentDisposition(req, item.filename));
     res.setHeader('Cache-Control', 'public, max-age=86400');
     res.send(item.image);
   });

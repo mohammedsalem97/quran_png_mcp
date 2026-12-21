@@ -476,9 +476,11 @@ async function runRender() {
     const mime = data.mimeType || 'image/png';
     const b64 = data.imageBase64 || data.pngBase64;
     els.previewImg.src = `data:${mime};base64,${b64}`;
-    els.downloadPngBtn.href = data.imageUrl || data.pngUrl;
-    els.downloadPngBtn.download = `quran.${data.extension || 'png'}`;
-    els.downloadSvgBtn.href = data.svgUrl;
+    const dlUrl = data.imageUrl || data.pngUrl;
+    els.downloadPngBtn.href = dlUrl ? `${dlUrl}?download=1` : '#';
+    els.downloadPngBtn.download = data.metadata.filename || `quran.${data.extension || 'png'}`;
+    els.downloadSvgBtn.href = data.svgUrl ? `${data.svgUrl}?download=1` : '#';
+    els.downloadSvgBtn.download = data.metadata.svgFilename || 'quran.svg';
     updatePreviewLabels();
 
     els.uthmaniText.textContent = data.metadata.text;

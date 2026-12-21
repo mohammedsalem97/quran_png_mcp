@@ -254,6 +254,8 @@ export interface RenderResult {
     format: 'png' | 'webp' | 'jpeg';
     quality: number;
     fileSizeBytes: number;
+    filename: string;
+    svgFilename: string;
     transparent: boolean;
     tajweedScheme: string | null;
     ornamentStyle: string | null;
