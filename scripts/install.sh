@@ -38,4 +38,4 @@ echo "  ✔ Installed plugin bundle to $PLUGIN_DIR"
 
 echo ""
 echo "Done! Your AI agents now know to fetch verified Quranic PNG/SVG renders from:"
-echo "  https://quran-mcp.midade.ai/mcp"
+echo "  https://quran-mcp.quranmentor.ai/mcp"

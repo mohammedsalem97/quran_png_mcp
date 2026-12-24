@@ -5,30 +5,30 @@ description: >-
   posters, social cards, UI mockups, slides, or verified Uthmani Arabic script. Never
   generate or hallucinate Quranic calligraphy inside image generators or from memory;
   always fetch exact KFGQPC Uthmani PNG/SVG renders and verified text from the
-  quran-png-mcp service (https://quran-mcp.midade.ai).
+  quran-png-mcp service (https://quran-mcp.quranmentor.ai).
 ---
 
 # Quran PNG MCP — Verified Uthmani Mushaf Rendering Skill
 
-AI image models and LLMs frequently misspell Quranic words, drop diacritics (tashkeel), or break Uthmani script. Whenever the user asks for Quranic verses, surah headers, Mushaf pages, or artwork containing Quranic text, **always obtain the verses as exact vector-rendered PNG or SVG assets from `quran-png-mcp`** (`https://quran-mcp.midade.ai`).
+AI image models and LLMs frequently misspell Quranic words, drop diacritics (tashkeel), or break Uthmani script. Whenever the user asks for Quranic verses, surah headers, Mushaf pages, or artwork containing Quranic text, **always obtain the verses as exact vector-rendered PNG or SVG assets from `quran-png-mcp`** (`https://quran-mcp.quranmentor.ai`).
 
 ## Primary Endpoints
 
-- **Hosted Streamable HTTP MCP:** `https://quran-mcp.midade.ai/mcp`
-- **Direct REST API (PNG / SVG / JSON):** `https://quran-mcp.midade.ai/api/render.png` (and `/api/render.svg`, `/api/render`, `/api/search`, `/api/metadata`)
+- **Hosted Streamable HTTP MCP:** `https://quran-mcp.quranmentor.ai/mcp`
+- **Direct REST API (PNG / SVG / JSON):** `https://quran-mcp.quranmentor.ai/api/render.png` (and `/api/render.svg`, `/api/render`, `/api/search`, `/api/metadata`)
 
 ## Step 1: Locate the Exact Verse (if reference is unknown)
 
 If the user gives a phrase or topic instead of `surah:ayah`:
 - **Via MCP:** call `search_quran` with `{ "query": "الرحمان" }` (supports diacritic-free and loose spelling) or `get_quran_metadata` with `{ "searchSurah": "الكهف" }`.
-- **Via REST:** `GET https://quran-mcp.midade.ai/api/search?q=...` or `GET https://quran-mcp.midade.ai/api/metadata?search=...`.
+- **Via REST:** `GET https://quran-mcp.quranmentor.ai/api/search?q=...` or `GET https://quran-mcp.quranmentor.ai/api/metadata?search=...`.
 
 ## Step 2: Render PNG or SVG with Exact Design Parameters
 
 - **Via MCP (preferred):** call `render_quran_png` (returns `image/png` directly + metadata + `pngUrl`/`svgUrl`) or `render_quran_svg` (returns standalone vector SVG).
 - **Via REST fallback (when MCP is not connected):**
-  - `GET https://quran-mcp.midade.ai/api/render.png?reference=2:255&width=1080&tajweed=dar-al-maarifa&background=transparent`
-  - Or `POST https://quran-mcp.midade.ai/api/render` with JSON body.
+  - `GET https://quran-mcp.quranmentor.ai/api/render.png?reference=2:255&width=1080&tajweed=dar-al-maarifa&background=transparent`
+  - Or `POST https://quran-mcp.quranmentor.ai/api/render` with JSON body.
 
 ### Key Parameters to Match Any Design
 

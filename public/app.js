@@ -580,7 +580,7 @@ function populateSnippets() {
     location.hostname === 'localhost' ||
     location.hostname === '127.0.0.1' ||
     location.hostname.startsWith('192.168.');
-  const origin = isLocal ? 'https://quran-mcp.midade.ai' : location.origin;
+  const origin = isLocal ? 'https://quran-mcp.quranmentor.ai' : location.origin;
   const activeOrigin = location.origin;
 
   els.httpMcpSnippet.textContent = JSON.stringify(

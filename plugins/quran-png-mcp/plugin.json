@@ -5,9 +5,9 @@
   "description": "Render authentic KFGQPC Madani Mushaf Uthmani ayahs and full pages as transparent PNG or vector SVG with Tajweed, Basmalah, Surah headers, and ornaments.",
   "author": {
     "name": "Midade AI",
-    "url": "https://quran-mcp.midade.ai"
+    "url": "https://quran-mcp.quranmentor.ai"
   },
-  "homepage": "https://quran-mcp.midade.ai",
+  "homepage": "https://quran-mcp.quranmentor.ai",
   "repository": {
     "type": "git",
     "url": "https://github.com/mohammedsalem97/quran_png_mcp.git"

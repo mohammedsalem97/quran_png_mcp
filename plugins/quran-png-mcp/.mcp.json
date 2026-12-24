@@ -2,7 +2,7 @@
   "mcpServers": {
     "quran-png-mcp": {
       "type": "http",
-      "url": "https://quran-mcp.midade.ai/mcp"
+      "url": "https://quran-mcp.quranmentor.ai/mcp"
     }
   }
 }
