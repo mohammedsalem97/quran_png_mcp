@@ -135,7 +135,7 @@ Connect directly to the hosted Streamable HTTP MCP endpoint at **`https://quran-
 ## 🐳 Self-Hosting & Local Development / التشغيل المحلي
 
 ```bash
-git clone https://github.com/mohammedsalem97/quran_png_mcp.git
+git clone https://github.com/OsoulCenter/quran_png_mcp.git
 cd quran_png_mcp
 npm install
 npm run build
