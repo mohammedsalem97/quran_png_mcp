@@ -609,7 +609,7 @@ function populateSnippets() {
   els.restSnippet.textContent = `${activeOrigin}/api/render.png?reference=2:255&width=1080&tajweed=dar-al-maarifa&background=transparent`;
   if (els.skillSnippet) {
     els.skillSnippet.textContent =
-      `npx skills add mohammedsalem97/quran_png_mcp\n\n# Or install full skill + Antigravity plugin bundle:\ncurl -fsSL https://raw.githubusercontent.com/mohammedsalem97/quran_png_mcp/main/scripts/install.sh | bash`;
+      `npx skills add OsoulCenter/quran_png_mcp\n\n# Or install full skill + Antigravity plugin bundle:\ncurl -fsSL https://raw.githubusercontent.com/OsoulCenter/quran_png_mcp/main/scripts/install.sh | bash`;
   }
 }
 

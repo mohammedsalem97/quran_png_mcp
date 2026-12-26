@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_RAW="https://raw.githubusercontent.com/mohammedsalem97/quran_png_mcp/main"
+REPO_RAW="https://raw.githubusercontent.com/OsoulCenter/quran_png_mcp/main"
 SKILL_NAME="quran-png-mcp"
 
 echo "Installing $SKILL_NAME skill & plugin files..."

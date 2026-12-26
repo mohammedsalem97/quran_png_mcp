@@ -5,10 +5,10 @@
   "homepage": "https://quran-mcp.quranmentor.ai",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mohammedsalem97/quran_png_mcp.git"
+    "url": "git+https://github.com/OsoulCenter/quran_png_mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/mohammedsalem97/quran_png_mcp/issues"
+    "url": "https://github.com/OsoulCenter/quran_png_mcp/issues"
   },
   "type": "module",
   "bin": {

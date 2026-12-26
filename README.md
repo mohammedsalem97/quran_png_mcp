@@ -50,7 +50,7 @@ Install the `quran-png-mcp` skill/plugin so your AI agents automatically know to
 ### Universal (`skills` CLI — Claude Code, Cursor, Codex, Antigravity, Gemini CLI, Windsurf)
 
 ```bash
-npx skills add mohammedsalem97/quran_png_mcp
+npx skills add OsoulCenter/quran_png_mcp
 ```
 
 ### Full Skill + Plugin Bundle (macOS / Linux)
@@ -58,13 +58,13 @@ npx skills add mohammedsalem97/quran_png_mcp
 Installs the skill across `~/.agents/skills`, `~/.claude/skills`, `~/.cursor/skills`, `~/.codex/skills`, and `~/.gemini/config/skills`, plus the complete plugin bundle pre-wired to `https://quran-mcp.quranmentor.ai/mcp`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mohammedsalem97/quran_png_mcp/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/OsoulCenter/quran_png_mcp/main/scripts/install.sh | bash
 ```
 
 ### Claude Code Marketplace & ChatGPT Actions
 
-- **Claude Code:** `/plugin marketplace add mohammedsalem97/quran_png_mcp`
-- **ChatGPT Custom GPT Actions:** Import [`skills/quran-png-mcp/references/openapi.json`](https://raw.githubusercontent.com/mohammedsalem97/quran_png_mcp/main/skills/quran-png-mcp/references/openapi.json)
+- **Claude Code:** `/plugin marketplace add OsoulCenter/quran_png_mcp`
+- **ChatGPT Custom GPT Actions:** Import [`skills/quran-png-mcp/references/openapi.json`](https://raw.githubusercontent.com/OsoulCenter/quran_png_mcp/main/skills/quran-png-mcp/references/openapi.json)
 
 ---
 
