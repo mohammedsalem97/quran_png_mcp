@@ -3,7 +3,105 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>QVP Quran PNG MCP — Authentic Uthmani Mushaf Rendering Service & MCP Server</title>
+    <title>Quran PNG MCP — Authentic Uthmani Mushaf Rendering Service &amp; MCP Server</title>
+    <meta
+      name="description"
+      content="Free remote MCP server and REST API for rendering authentic KFGQPC Madani Mushaf Quranic ayahs and full pages (1–604) as transparent PNG, WebP, or vector SVG with Tajweed colors and Islamic ornaments. خدمة مجانية وخادم MCP لتوليد آيات وصفحات المصحف بالرسم العثماني الدقيق."
+    />
+    <meta
+      name="keywords"
+      content="Quran MCP, Quran PNG API, Uthmani Mushaf renderer, KFGQPC, Tajweed PNG, Quran SVG API, Model Context Protocol, Islamic calligraphy API, مصحف المدينة, الرسم العثماني, خادم MCP للقرآن, صور آيات قرآنية"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://quran-mcp.quranmentor.ai/" />
+    <link rel="alternate" hreflang="en" href="https://quran-mcp.quranmentor.ai/?lang=en" />
+    <link rel="alternate" hreflang="ar" href="https://quran-mcp.quranmentor.ai/?lang=ar" />
+    <link rel="alternate" hreflang="x-default" href="https://quran-mcp.quranmentor.ai/" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Quran PNG MCP" />
+    <meta property="og:title" content="Quran PNG MCP — Authentic Uthmani Mushaf Rendering for AI &amp; Apps" />
+    <meta
+      property="og:description"
+      content="Give AI agents and apps exact KFGQPC Madani Mushaf renders (PNG, WebP, SVG) with 5 Tajweed schemes, Surah headers, Basmalah, and 48 ornaments over free remote MCP &amp; REST API."
+    />
+    <meta property="og:url" content="https://quran-mcp.quranmentor.ai/" />
+    <meta
+      property="og:image"
+      content="https://quran-mcp.quranmentor.ai/api/render.png?reference=112:1-4&amp;width=1200&amp;surahHeader=true&amp;decoratedSurahHeader=true&amp;basmalah=true&amp;pageFrame=true&amp;background=%230d2922&amp;inkColor=%23f3ede0"
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Quran PNG MCP — Authentic Uthmani Mushaf Rendering for AI &amp; Apps" />
+    <meta
+      name="twitter:description"
+      content="Free remote MCP server &amp; REST API for exact Uthmani Mushaf ayahs and full pages (PNG/SVG) with Tajweed and ornaments."
+    />
+    <meta
+      name="twitter:image"
+      content="https://quran-mcp.quranmentor.ai/api/render.png?reference=112:1-4&amp;width=1200&amp;surahHeader=true&amp;decoratedSurahHeader=true&amp;basmalah=true&amp;pageFrame=true&amp;background=%230d2922&amp;inkColor=%23f3ede0"
+    />
+
+    <!-- Structured Data (JSON-LD) for Search Engines & AI Discovery -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Quran PNG MCP",
+            "alternateName": ["QVP Quran PNG MCP", "خدمة المصحف للذكاء الاصطناعي"],
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web, Cross-platform",
+            "url": "https://quran-mcp.quranmentor.ai/",
+            "codeRepository": "https://github.com/OsoulCenter/quran_png_mcp",
+            "license": "https://opensource.org/licenses/MIT",
+            "inLanguage": ["en", "ar"],
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "description": "Free remote Model Context Protocol (MCP) server and REST API that renders authentic KFGQPC Madani Mushaf Quranic verses and full pages (1–604) as transparent PNG, WebP, JPEG, or vector SVG with Tajweed coloring and ornaments.",
+            "featureList": [
+              "Free Remote Streamable HTTP MCP Server (/mcp)",
+              "Direct REST API for PNG, WebP, JPEG, and SVG",
+              "All 604 King Fahd Complex (KFGQPC) Madani Mushaf pages",
+              "5 Tajweed color schemes including Dar al-Ma'rifa",
+              "48 Islamic ayah medallion ornaments, Surah headers, Basmalah, and page frames",
+              "Arabic Quranic text search and Surah metadata tools"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How can AI agents render accurate Quranic verses without spelling or tashkeel errors?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Connect your AI agent (Claude, Cursor, Antigravity, Codex, or any MCP client) to the free remote MCP endpoint at https://quran-mcp.quranmentor.ai/mcp and call render_quran_png or render_quran_svg to fetch exact KFGQPC Uthmani Mushaf vector renders."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "كيف يمكنني استخدام خادم Quran PNG MCP لتوليد صور آيات قرآنية بالرسم العثماني؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "يمكنك ربط وكيل الذكاء الاصطناعي مباشرة برابط MCP المجاني https://quran-mcp.quranmentor.ai/mcp أو استخدام واجهة REST API عبر /api/render.png و /api/render.svg لتوليد أي آية أو صفحة من المصحف بدقة عالية وبخلفية شفافة أو مع ألوان التجويد والزخارف."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,6 +128,8 @@
         </div>
         <div class="topbar-actions">
           <span id="healthBadge" class="status-pill" data-i18n="statusChecking">Checking engine…</span>
+          <a href="#examples" class="topbar-nav-link" data-i18n="navExamples">Examples</a>
+          <a href="#studio" class="topbar-nav-link" data-i18n="navStudio">Studio</a>
           <button
             id="langToggleBtn"
             type="button"
@@ -53,6 +153,233 @@
         </div>
       </div>
     </header>
+
+    <!-- Bilingual Introductory Hero -->
+    <section id="overview" class="container hero-section" aria-labelledby="heroHeading">
+      <div class="hero-copy">
+        <h2 id="heroHeading" class="hero-title" data-i18n="heroTitle">
+          Authentic Uthmani Mushaf rendering for AI agents, apps, and designs.
+        </h2>
+        <p class="hero-lead" data-i18n="heroLead">
+          AI models frequently drop diacritics or distort Quranic script. Quran PNG MCP gives Claude, Cursor, Codex, and your apps exact KFGQPC Madani Mushaf renders—as transparent PNG, WebP, or lossless SVG—over a free remote MCP server and REST API.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#examples" class="btn btn-secondary" data-i18n="heroCtaExamples">See Prompt &amp; Result Examples</a>
+          <a href="#studio" class="btn btn-primary" data-i18n="heroCtaStudio">Open Live Studio</a>
+          <a href="#mcp-setup" class="btn btn-outline" data-i18n="heroCtaConnect">Connect MCP</a>
+        </div>
+      </div>
+
+      <aside class="hero-spec-card" aria-label="Service capabilities">
+        <div class="spec-endpoint">
+          <span class="spec-label" data-i18n="heroEndpointLabel">Free Remote MCP Endpoint</span>
+          <code id="heroMcpUrl" dir="ltr">https://quran-mcp.quranmentor.ai/mcp</code>
+        </div>
+        <dl class="spec-grid">
+          <div class="spec-item">
+            <dt data-i18n="specPagesLabel">Mushaf Coverage</dt>
+            <dd data-i18n="specPagesVal">114 Surahs · 604 Pages</dd>
+          </div>
+          <div class="spec-item">
+            <dt data-i18n="specTajweedLabel">Tajweed &amp; Ornaments</dt>
+            <dd data-i18n="specTajweedVal">5 Schemes · 48 Medallions</dd>
+          </div>
+          <div class="spec-item">
+            <dt data-i18n="specFormatsLabel">Output Formats</dt>
+            <dd data-i18n="specFormatsVal">PNG · WebP · JPEG · SVG</dd>
+          </div>
+          <div class="spec-item">
+            <dt data-i18n="specToolsLabel">MCP Tools</dt>
+            <dd dir="ltr"><code>render_quran_png</code> · <code>svg</code> · <code>search</code></dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- Prompt-to-Result Examples Showcase -->
+    <section id="examples" class="container showcase-section" aria-labelledby="showcaseHeading">
+      <div class="showcase-header">
+        <div>
+          <h2 id="showcaseHeading" data-i18n="showcaseTitle">Prompt-to-Result Examples</h2>
+          <p class="muted" data-i18n="showcaseDesc">
+            Real requests you can send to an AI agent connected to Quran PNG MCP, paired with the exact live output returned by the server.
+          </p>
+        </div>
+      </div>
+
+      <div class="examples-grid">
+        <!-- Example 1: Ayat al-Kursi Transparent + Tajweed -->
+        <article class="example-card">
+          <div class="example-meta">
+            <h3 data-i18n="ex1Title">Ayat al-Kursi (2:255) — Transparent PNG &amp; Tajweed</h3>
+            <span class="example-badge" dir="ltr">render_quran_png · 2:255</span>
+          </div>
+          <div class="example-prompt">
+            <span class="prompt-role" data-i18n="promptLabel">Prompt</span>
+            <p data-i18n="ex1Prompt">
+              “Render Ayat al-Kursi (2:255) as a transparent PNG with Dar al-Maʿrifa Tajweed colors for a dark design card.”
+            </p>
+          </div>
+          <div class="example-visual example-visual-dark">
+            <img
+              src="/api/render.png?reference=2:255&amp;width=900&amp;tajweed=dar-al-maarifa&amp;background=transparent&amp;inkColor=%23f3ede0&amp;dpr=2"
+              alt="Rendered Ayat al-Kursi (2:255) in Uthmani script with Dar al-Ma'rifa Tajweed colors on transparent background"
+              loading="lazy"
+            />
+          </div>
+          <div class="example-footer">
+            <details class="example-details">
+              <summary data-i18n="viewToolCall">View MCP Tool Call &amp; REST URL</summary>
+              <pre dir="ltr"><code>{
+  "tool": "render_quran_png",
+  "arguments": {
+    "reference": "2:255",
+    "width": 900,
+    "tajweed": "dar-al-maarifa",
+    "background": "transparent",
+    "inkColor": "#f3ede0",
+    "dpr": 2
+  }
+}</code></pre>
+            </details>
+            <button type="button" class="btn btn-outline example-try-btn" data-example="ex1" data-i18n="btnTryInStudio">
+              Load in Studio
+            </button>
+          </div>
+        </article>
+
+        <!-- Example 2: Ornate Surah Al-Ikhlas -->
+        <article class="example-card">
+          <div class="example-meta">
+            <h3 data-i18n="ex2Title">Surah Al-Ikhlas (112:1–4) — Ornate Header &amp; Frame</h3>
+            <span class="example-badge" dir="ltr">render_quran_png · 112:1-4</span>
+          </div>
+          <div class="example-prompt">
+            <span class="prompt-role" data-i18n="promptLabel">Prompt</span>
+            <p data-i18n="ex2Prompt">
+              “Generate Surah Al-Ikhlas with a decorated Surah header, Basmalah, and an ornate Mushaf page frame on parchment.”
+            </p>
+          </div>
+          <div class="example-visual example-visual-paper">
+            <img
+              src="/api/render.png?reference=112:1-4&amp;width=840&amp;surahHeader=true&amp;decoratedSurahHeader=true&amp;basmalah=true&amp;pageFrame=true&amp;background=%23faf7f0&amp;inkColor=%23171412&amp;dpr=2"
+              alt="Rendered Surah Al-Ikhlas (112:1-4) with decorated Surah header, Basmalah, and ornate Mushaf page frame"
+              loading="lazy"
+            />
+          </div>
+          <div class="example-footer">
+            <details class="example-details">
+              <summary data-i18n="viewToolCall">View MCP Tool Call &amp; REST URL</summary>
+              <pre dir="ltr"><code>{
+  "tool": "render_quran_png",
+  "arguments": {
+    "reference": "112:1-4",
+    "width": 840,
+    "includeSurahHeader": true,
+    "decoratedSurahHeader": true,
+    "includeBasmalah": true,
+    "includePageFrame": true,
+    "background": "#faf7f0",
+    "inkColor": "#171412"
+  }
+}</code></pre>
+            </details>
+            <button type="button" class="btn btn-outline example-try-btn" data-example="ex2" data-i18n="btnTryInStudio">
+              Load in Studio
+            </button>
+          </div>
+        </article>
+
+        <!-- Example 3: Full Mushaf Page 1 -->
+        <article class="example-card">
+          <div class="example-meta">
+            <h3 data-i18n="ex3Title">Full Mushaf Page 1 — Authentic Madani Layout</h3>
+            <span class="example-badge" dir="ltr">mode: page · page 1</span>
+          </div>
+          <div class="example-prompt">
+            <span class="prompt-role" data-i18n="promptLabel">Prompt</span>
+            <p data-i18n="ex3Prompt">
+              “Render full Mushaf page 1 (Al-Fatihah) with Hafs ornaments, page frame, and Dar al-Maʿrifa Tajweed.”
+            </p>
+          </div>
+          <div class="example-visual example-visual-paper">
+            <img
+              src="/api/render.png?mode=page&amp;pageNumber=1&amp;width=840&amp;tajweed=dar-al-maarifa&amp;surahHeader=true&amp;decoratedSurahHeader=true&amp;pageFrame=true&amp;background=%23faf7f0&amp;inkColor=%23171412&amp;dpr=2"
+              alt="Rendered full Mushaf page 1 Surah Al-Fatihah with Hafs ornaments and Dar al-Ma'rifa Tajweed colors"
+              loading="lazy"
+            />
+          </div>
+          <div class="example-footer">
+            <details class="example-details">
+              <summary data-i18n="viewToolCall">View MCP Tool Call &amp; REST URL</summary>
+              <pre dir="ltr"><code>{
+  "tool": "render_quran_png",
+  "arguments": {
+    "mode": "page",
+    "pageNumber": 1,
+    "width": 840,
+    "tajweed": "dar-al-maarifa",
+    "includeSurahHeader": true,
+    "decoratedSurahHeader": true,
+    "includePageFrame": true,
+    "background": "#faf7f0"
+  }
+}</code></pre>
+            </details>
+            <button type="button" class="btn btn-outline example-try-btn" data-example="ex3" data-i18n="btnTryInStudio">
+              Load in Studio
+            </button>
+          </div>
+        </article>
+
+        <!-- Example 4: Surah Al-Inshirah Vector SVG -->
+        <article class="example-card">
+          <div class="example-meta">
+            <h3 data-i18n="ex4Title">Surah Ash-Sharh (94:5–6) — Crisp Vector SVG</h3>
+            <span class="example-badge" dir="ltr">render_quran_svg · 94:5-6</span>
+          </div>
+          <div class="example-prompt">
+            <span class="prompt-role" data-i18n="promptLabel">Prompt</span>
+            <p data-i18n="ex4Prompt">
+              “Give me verses 5–6 of Surah Ash-Sharh as a crisp vector SVG on deep emerald with decorated Surah header.”
+            </p>
+          </div>
+          <div class="example-visual example-visual-emerald">
+            <img
+              src="/api/render.svg?reference=94:5-6&amp;width=880&amp;surahHeader=true&amp;decoratedSurahHeader=true&amp;background=%230d2922&amp;inkColor=%23f3ede0"
+              alt="Rendered Surah Ash-Sharh verses 5 to 6 as lossless vector SVG on emerald background"
+              loading="lazy"
+            />
+          </div>
+          <div class="example-footer">
+            <details class="example-details">
+              <summary data-i18n="viewToolCall">View MCP Tool Call &amp; REST URL</summary>
+              <pre dir="ltr"><code>{
+  "tool": "render_quran_svg",
+  "arguments": {
+    "reference": "94:5-6",
+    "width": 880,
+    "includeSurahHeader": true,
+    "decoratedSurahHeader": true,
+    "background": "#0d2922",
+    "inkColor": "#f3ede0"
+  }
+}</code></pre>
+            </details>
+            <button type="button" class="btn btn-outline example-try-btn" data-example="ex4" data-i18n="btnTryInStudio">
+              Load in Studio
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div id="studio" class="container studio-divider">
+      <h2 data-i18n="studioHeading">Interactive Render Studio</h2>
+      <p class="muted" data-i18n="studioSubheading">
+        Customize any Surah, ayah range, Mushaf page, Tajweed palette, or ornament style and copy the exact MCP payload or REST URL.
+      </p>
+    </div>
 
     <main class="container main-grid">
       <!-- Controls Column -->

@@ -1,0 +1,63 @@
+# Quran PNG MCP — Authentic Uthmani Mushaf Rendering Service & MCP Server
+
+> Free remote Model Context Protocol (MCP) server and REST API for rendering authentic King Fahd Complex (KFGQPC) Madani Mushaf Quranic ayahs and full pages (1–604) as crisp transparent PNG, WebP, JPEG, or lossless vector SVG — with 5 Tajweed color schemes, Basmalah, Surah headers, and 48 Islamic ornaments.
+
+## الملخص بالعربية (Arabic Summary)
+
+خدمة مجانية وخادم MCP عن بُعد وواجهة REST API لتوليد صور آيات وصفحات المصحف الشريف (١–٦٠٤) بالرسم العثماني الدقيق (مصحف المدينة النبوية — مجمع الملك فهد) بصيغ PNG شفافة أو WebP أو SVG متجهي، مع ٥ أنظمة تلوين للتجويد، والبسملة، وزخارف أسماء السور، وإطارات الصفحات، و٤٨ شكلاً لزخارف أرقام الآيات. تساعد وكلاء الذكاء الاصطناعي على عرض الآيات بدقة مطبعية تامة بدلاً من أخطاء التشكيل أو تحريف الحروف.
+
+## Live Endpoints
+
+- Web Landing Page & Interactive Studio (EN / AR): https://quran-mcp.quranmentor.ai/
+- Arabic View: https://quran-mcp.quranmentor.ai/?lang=ar
+- English View: https://quran-mcp.quranmentor.ai/?lang=en
+- Remote Streamable HTTP MCP Endpoint: https://quran-mcp.quranmentor.ai/mcp
+- Health Check: https://quran-mcp.quranmentor.ai/health
+- Source Repository: https://github.com/OsoulCenter/quran_png_mcp
+
+## MCP Tools
+
+1. `render_quran_png` — Render any ayah range (`reference: "2:255"`, `"1:1-7"`) or full Mushaf page (`mode: "page"`, `pageNumber: 1..604`) as PNG, WebP, or JPEG with custom dimensions, DPR (1x–3x), Tajweed scheme, ornaments, Surah header, Basmalah, page frame, and transparent or custom background.
+2. `render_quran_svg` — Render exact scalable vector SVG output for print, web, or motion graphics.
+3. `search_quran` — Search Quranic verses by Arabic text (with or without diacritics) to resolve exact `surah:ayah` references before rendering.
+4. `get_quran_metadata` — Retrieve Surah list, ayah counts, page mappings, Tajweed schemes, and ornament styles.
+
+## Example Prompt-to-Tool Flows
+
+### 1. Ayat al-Kursi with Dar al-Ma'rifa Tajweed (Transparent PNG)
+- User Prompt (EN): "Render Ayat al-Kursi (2:255) as a transparent PNG with Dar al-Ma'rifa Tajweed colors."
+- User Prompt (AR): "اعرض آية الكرسي (٢:٢٥٥) بصورة PNG شفافة مع ألوان تجويد دار المعرفة."
+- MCP Tool Call (`render_quran_png`):
+  `{"mode": "passage", "reference": "2:255", "width": 1080, "tajweed": "dar-al-maarifa", "background": "transparent", "inkColor": "#f3ede0", "dpr": 2}`
+- Direct REST URL:
+  `https://quran-mcp.quranmentor.ai/api/render.png?reference=2:255&width=1080&tajweed=dar-al-maarifa&background=transparent&inkColor=%23f3ede0&dpr=2`
+
+### 2. Ornate Surah Al-Ikhlas (112:1-4) with Surah Header, Basmalah & Frame
+- User Prompt (EN): "Generate Surah Al-Ikhlas with a decorated Surah header, Basmalah, and an ornate Mushaf page frame."
+- User Prompt (AR): "ولّد سورة الإخلاص مع زخرفة اسم السورة والبسملة وإطار الصفحة المزخرف."
+- MCP Tool Call (`render_quran_png`):
+  `{"mode": "passage", "reference": "112:1-4", "width": 900, "includeSurahHeader": true, "decoratedSurahHeader": true, "includeBasmalah": true, "includePageFrame": true, "background": "#faf7f0", "inkColor": "#171412"}`
+- Direct REST URL:
+  `https://quran-mcp.quranmentor.ai/api/render.png?reference=112:1-4&width=900&surahHeader=true&decoratedSurahHeader=true&basmalah=true&pageFrame=true&background=%23faf7f0&inkColor=%23171412`
+
+### 3. Full Mushaf Page 1 (Al-Fatihah)
+- User Prompt (EN): "Render full Mushaf page 1 with Hafs ornaments and Dar al-Ma'rifa Tajweed."
+- User Prompt (AR): "اعرض الصفحة الأولى كاملة من المصحف بزخارف حفص وتلوين التجويد."
+- MCP Tool Call (`render_quran_png`):
+  `{"mode": "page", "pageNumber": 1, "width": 1000, "tajweed": "dar-al-maarifa", "includeSurahHeader": true, "decoratedSurahHeader": true, "includePageFrame": true, "background": "#faf7f0", "inkColor": "#171412"}`
+- Direct REST URL:
+  `https://quran-mcp.quranmentor.ai/api/render.png?mode=page&pageNumber=1&width=1000&tajweed=dar-al-maarifa&surahHeader=true&decoratedSurahHeader=true&pageFrame=true&background=%23faf7f0&inkColor=%23171412`
+
+### 4. Lossless Vector SVG (Surah Al-Inshirah 94:5-6)
+- User Prompt (EN): "Give me Surah Al-Inshirah (94:5-6) as a clean vector SVG with Surah header."
+- User Prompt (AR): "أعطني الآيتين ٥ و٦ من سورة الشرح كملف SVG متجهي نظيف مع اسم السورة."
+- MCP Tool Call (`render_quran_svg`):
+  `{"mode": "passage", "reference": "94:5-6", "width": 900, "includeSurahHeader": true, "decoratedSurahHeader": true, "background": "#0d2922", "inkColor": "#f3ede0"}`
+- Direct REST URL:
+  `https://quran-mcp.quranmentor.ai/api/render.svg?reference=94:5-6&width=900&surahHeader=true&decoratedSurahHeader=true&background=%230d2922&inkColor=%23f3ede0`
+
+## Quick Agent Installation
+
+```bash
+npx skills add OsoulCenter/quran_png_mcp
+```

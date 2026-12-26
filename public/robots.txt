@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quran-mcp.quranmentor.ai/sitemap.xml
+# AI / LLM discovery document: https://quran-mcp.quranmentor.ai/llms.txt

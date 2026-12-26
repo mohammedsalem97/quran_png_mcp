@@ -1,12 +1,51 @@
 const I18N = {
   ar: {
-    pageTitle: 'QVP Quran PNG MCP — خدمة رسم المصحف بالرسم العثماني للذكاء الاصطناعي',
+    pageTitle: 'Quran PNG MCP — خدمة رسم المصحف بالرسم العثماني للذكاء الاصطناعي',
+    metaDesc:
+      'خدمة مجانية وخادم MCP عن بُعد وواجهة REST API لتوليد آيات وصفحات المصحف الشريف (١–٦٠٤) بالرسم العثماني الدقيق بصيغ PNG شفافة وWebP وSVG مع ألوان التجويد والزخارف.',
     brandTitle: 'خدمة المصحف للذكاء الاصطناعي',
     brandDesc: 'توليد آيات وصفحات المصحف بالرسم العثماني الدقيق (PNG / SVG) عبر بروتوكول MCP',
     statusChecking: 'جاري التحقق من المحرك…',
     statusReady: (v) => `المحرك جاهز · QVP ${v}`,
     statusError: 'تعذر الاتصال بالخادم',
+    navExamples: 'الأمثلة',
+    navStudio: 'الاستوديو',
     navConnect: 'ربط الوكلاء (MCP)',
+    heroTitle: 'توليد آيات وصفحات المصحف بالرسم العثماني الدقيق لوكلاء الذكاء الاصطناعي والتطبيقات.',
+    heroLead:
+      'نماذج الذكاء الاصطناعي كثيراً ما تُخطئ في رسم المصحف أو تُسقط التشكيل. يوفّر Quran PNG MCP لـ Claude وCursor وCodex وتطبيقاتك صوراً متجهية دقيقة من مصحف المدينة النبوية (مجمع الملك فهد) بصيغ PNG شفافة أو WebP أو SVG عبر خادم MCP مجاني وواجهة REST API.',
+    heroCtaExamples: 'شاهد أمثلة الطلبات والنتائج',
+    heroCtaStudio: 'افتح الاستوديو التفاعلي',
+    heroCtaConnect: 'ربط MCP',
+    heroEndpointLabel: 'رابط خادم MCP المجاني عن بُعد',
+    specPagesLabel: 'تغطية المصحف',
+    specPagesVal: '١١٤ سورة · ٦٠٤ صفحات',
+    specTajweedLabel: 'التجويد والزخارف',
+    specTajweedVal: '٥ أنظمة تجويد · ٤٨ زخرفة',
+    specFormatsLabel: 'صيغ الإخراج',
+    specFormatsVal: 'PNG · WebP · JPEG · SVG',
+    specToolsLabel: 'أدوات MCP',
+    showcaseTitle: 'أمثلة للطلبات والنتائج الفعلية',
+    showcaseDesc:
+      'طلبات حقيقية يمكنك إرسالها لوكيل الذكاء الاصطناعي المرتبط بـ Quran PNG MCP، ومعها النتيجة الفعلية التي يولّدها الخادم مباشرة.',
+    promptLabel: 'الطلب (Prompt)',
+    viewToolCall: 'عرض طلب أداة MCP',
+    btnTryInStudio: 'جرّب في الاستوديو',
+    ex1Title: 'آية الكرسي (٢:٢٥٥) — PNG شفاف مع التجويد',
+    ex1Prompt:
+      '«اعرض آية الكرسي (٢:٢٥٥) بصورة PNG شفافة مع ألوان تجويد دار المعرفة لتصميم بطاقة داكنة.»',
+    ex2Title: 'سورة الإخلاص (١١٢:١–٤) — زخرفة اسم السورة والإطار',
+    ex2Prompt:
+      '«ولّد سورة الإخلاص مع زخرفة اسم السورة والبسملة وإطار الصفحة المزخرف على خلفية ورق مصحف.»',
+    ex3Title: 'صفحة المصحف الأولى كاملة — تنسيق مصحف المدينة',
+    ex3Prompt:
+      '«اعرض الصفحة الأولى كاملة من المصحف (سورة الفاتحة) بزخارف حفص والإطار وتلوين تجويد دار المعرفة.»',
+    ex4Title: 'سورة الشرح (٩٤:٥–٦) — ملف SVG متجهي فائق الوضوح',
+    ex4Prompt:
+      '«أعطني الآيتين ٥ و٦ من سورة الشرح كملف SVG متجهي على خلفية زمردية مع زخرفة اسم السورة.»',
+    studioHeading: 'الاستوديو التفاعلي لتجربة التوليد',
+    studioSubheading:
+      'خصّص أي سورة أو نطاق آيات أو صفحة مصحف أو نظام تجويد وزخرفة، وانسخ طلب MCP أو رابط REST المباشر فوراً.',
     themeDarkLabel: 'داكن',
     themeLightLabel: 'فاتح',
     langSwitchText: 'EN',
@@ -104,13 +143,52 @@ const I18N = {
       'يعتمد على محرك <strong>@quran.ws/engine</strong> (QVP Rust/WASM) — البيانات والزخارف من مجمع الملك فهد لطباعة المصحف الشريف (<span dir="ltr">LicenseRef-KFGQPC</span>، للاستخدام الرقمي غير الطباعي).',
   },
   en: {
-    pageTitle: 'QVP Quran PNG MCP — Authentic Uthmani Mushaf Rendering Service & MCP Server',
+    pageTitle: 'Quran PNG MCP — Authentic Uthmani Mushaf Rendering Service & MCP Server',
+    metaDesc:
+      'Free remote MCP server and REST API for rendering authentic KFGQPC Madani Mushaf Quranic ayahs and full pages (1–604) as transparent PNG, WebP, or vector SVG with Tajweed colors and Islamic ornaments.',
     brandTitle: 'Quran Mushaf Service for AI',
     brandDesc: 'Render exact Uthmani Mushaf ayahs and pages (PNG / SVG) over Model Context Protocol (MCP)',
     statusChecking: 'Checking engine…',
     statusReady: (v) => `Engine Ready · QVP ${v}`,
     statusError: 'Server unreachable',
+    navExamples: 'Examples',
+    navStudio: 'Studio',
     navConnect: 'Connect Agents (MCP)',
+    heroTitle: 'Authentic Uthmani Mushaf rendering for AI agents, apps, and designs.',
+    heroLead:
+      'AI models frequently drop diacritics or distort Quranic script. Quran PNG MCP gives Claude, Cursor, Codex, and your apps exact KFGQPC Madani Mushaf renders—as transparent PNG, WebP, or lossless SVG—over a free remote MCP server and REST API.',
+    heroCtaExamples: 'See Prompt & Result Examples',
+    heroCtaStudio: 'Open Live Studio',
+    heroCtaConnect: 'Connect MCP',
+    heroEndpointLabel: 'Free Remote MCP Endpoint',
+    specPagesLabel: 'Mushaf Coverage',
+    specPagesVal: '114 Surahs · 604 Pages',
+    specTajweedLabel: 'Tajweed & Ornaments',
+    specTajweedVal: '5 Schemes · 48 Medallions',
+    specFormatsLabel: 'Output Formats',
+    specFormatsVal: 'PNG · WebP · JPEG · SVG',
+    specToolsLabel: 'MCP Tools',
+    showcaseTitle: 'Prompt-to-Result Examples',
+    showcaseDesc:
+      'Real requests you can send to an AI agent connected to Quran PNG MCP, paired with the exact live output returned by the server.',
+    promptLabel: 'Prompt',
+    viewToolCall: 'View MCP Tool Call',
+    btnTryInStudio: 'Load in Studio',
+    ex1Title: 'Ayat al-Kursi (2:255) — Transparent PNG & Tajweed',
+    ex1Prompt:
+      '“Render Ayat al-Kursi (2:255) as a transparent PNG with Dar al-Maʿrifa Tajweed colors for a dark design card.”',
+    ex2Title: 'Surah Al-Ikhlas (112:1–4) — Ornate Header & Frame',
+    ex2Prompt:
+      '“Generate Surah Al-Ikhlas with a decorated Surah header, Basmalah, and an ornate Mushaf page frame on parchment.”',
+    ex3Title: 'Full Mushaf Page 1 — Authentic Madani Layout',
+    ex3Prompt:
+      '“Render full Mushaf page 1 (Al-Fatihah) with Hafs ornaments, page frame, and Dar al-Maʿrifa Tajweed.”',
+    ex4Title: 'Surah Ash-Sharh (94:5–6) — Crisp Vector SVG',
+    ex4Prompt:
+      '“Give me verses 5–6 of Surah Ash-Sharh as a crisp vector SVG on deep emerald with decorated Surah header.”',
+    studioHeading: 'Interactive Render Studio',
+    studioSubheading:
+      'Customize any Surah, ayah range, Mushaf page, Tajweed palette, or ornament style and copy the exact MCP payload or REST URL.',
     themeDarkLabel: 'Dark',
     themeLightLabel: 'Light',
     langSwitchText: 'العربية',
@@ -209,8 +287,14 @@ const I18N = {
   },
 };
 
+function resolveInitialLang() {
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  if (urlLang === 'ar' || urlLang === 'en') return urlLang;
+  return localStorage.getItem('quran-png-mcp:lang') || 'en';
+}
+
 const state = {
-  lang: localStorage.getItem('quran-png-mcp:lang') || 'en',
+  lang: resolveInitialLang(),
   theme: localStorage.getItem('quran-png-mcp:theme') || 'dark',
   mode: 'passage',
   surahs: [],
@@ -353,6 +437,10 @@ function applyLanguage(lang) {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === 'en' ? 'ltr' : 'rtl';
   document.title = t('pageTitle');
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && t('metaDesc')) {
+    metaDesc.setAttribute('content', t('metaDesc'));
+  }
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
@@ -562,6 +650,60 @@ function applyPreset(name) {
     els.bgColorHex.value = '#faf7f0';
     els.inkColor.value = '#171412';
     els.inkColorHex.value = '#171412';
+  } else if (name === 'ex1') {
+    setMode('passage');
+    els.surahSelect.value = '2';
+    els.fromAyah.value = '255';
+    els.toAyah.value = '255';
+    els.widthInput.value = '900';
+    els.heightInput.value = '';
+    els.tajweedSelect.value = 'dar-al-maarifa';
+    els.ayahMarkSelect.value = 'inherit';
+    els.includeBasmalah.checked = false;
+    els.includeSurahHeader.checked = false;
+    els.includePageFrame.checked = false;
+    els.transparentBg.checked = true;
+    els.inkColor.value = '#f3ede0';
+    els.inkColorHex.value = '#f3ede0';
+  } else if (name === 'ex2') {
+    setMode('passage');
+    els.surahSelect.value = '112';
+    els.fromAyah.value = '1';
+    els.toAyah.value = '4';
+    els.widthInput.value = '840';
+    els.heightInput.value = '';
+    els.tajweedSelect.value = 'none';
+    els.ayahMarkSelect.value = 'inherit';
+    els.includeBasmalah.checked = true;
+    els.includeSurahHeader.checked = true;
+    els.decoratedSurahHeader.checked = true;
+    els.includePageFrame.checked = true;
+    els.transparentBg.checked = false;
+    els.bgColor.value = '#faf7f0';
+    els.bgColorHex.value = '#faf7f0';
+    els.inkColor.value = '#171412';
+    els.inkColorHex.value = '#171412';
+  } else if (name === 'ex3') {
+    applyPreset('page1');
+    return;
+  } else if (name === 'ex4') {
+    setMode('passage');
+    els.surahSelect.value = '94';
+    els.fromAyah.value = '5';
+    els.toAyah.value = '6';
+    els.widthInput.value = '880';
+    els.heightInput.value = '';
+    els.tajweedSelect.value = 'none';
+    els.ayahMarkSelect.value = 'inherit';
+    els.includeBasmalah.checked = false;
+    els.includeSurahHeader.checked = true;
+    els.decoratedSurahHeader.checked = true;
+    els.includePageFrame.checked = false;
+    els.transparentBg.checked = false;
+    els.bgColor.value = '#0d2922';
+    els.bgColorHex.value = '#0d2922';
+    els.inkColor.value = '#f3ede0';
+    els.inkColorHex.value = '#f3ede0';
   }
   syncColorInputs();
   void runRender();
@@ -664,6 +806,12 @@ async function init() {
   });
   document.querySelectorAll('[data-preset]').forEach((btn) => {
     btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+  });
+  document.querySelectorAll('[data-example]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyPreset(btn.dataset.example);
+      document.getElementById('studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   });
 
   els.transparentBg.addEventListener('change', () => {
